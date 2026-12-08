@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pughalan A · Cloud &amp; DevOps Engineer</title>
+<meta name="claude:search" content="A cinematic 3D portfolio where visitors walk through a glowing data center: an LED sign shows the owner's name, server racks blink, each project slides out of a rack as a hologram, fiber cables pulse overhead, and the camera finally rises through a light shaft above the clouds into a sunrise for the contact section. Scroll-driven WebGL fly-through with a camera-viewfinder interface, chapter rail and live position readouts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, industrial, cinematic. A guided walk through his own data hall.
+   IDEA: from the server room to the cloud: racks, blades, fiber, then a rise above the clouds.
+   PICTURE: a procedural 3D data center with LED racks, reflective floor, fiber pulses, a light shaft and a sunrise sky.
+   COLOUR and TYPE: black hall #050607, LED ice #bfe9ff, alarm coral #ff5b3a as the one accent. Archivo expanded caps, IBM Plex Mono readouts.
+   LAYOUT: fixed viewfinder HUD, chapter rail on the right, glass panels that alternate sides over the moving 3D. */
+:root{--bg:#050607;--ink:#f1f0ea;--dim:#8d9095;--faint:#3c3f44;--line:rgba(241,240,234,.14);--acc:#ff5b3a;--ice:#bfe9ff;
+--f:'Archivo',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-stopped{overflow:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--f);-webkit-font-smoothing:antialiased;overflow-x:clip}
+body.lock{overflow:hidden}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.m{font-family:var(--mono);font-size:12.5px;letter-spacing:.04em;text-transform:uppercase}.dim{color:var(--dim)}
+.x{font-stretch:125%;font-weight:800;text-transform:uppercase;letter-spacing:-.01em}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 20px;border:1px solid var(--line);font:500 12.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;transition:background .3s,border-color .3s,color .3s}
+.btn:hover{border-color:var(--ink)}.btn.hot{background:var(--acc);border-color:var(--acc);color:#120604}.btn.hot:hover{background:var(--ink);border-color:var(--ink)}
+:focus-visible{outline:1px solid var(--acc);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="lock">
+
+<style>
+#boot{position:fixed;inset:0;z-index:100;background:#030304;display:grid;place-items:center;transition:opacity 1s,visibility 1s}
+#boot.off{opacity:0;visibility:hidden}
+.bc{width:min(560px,88vw);display:grid;gap:18px}
+.bc h2{margin:0;font-size:clamp(30px,6vw,56px);line-height:.95}
+.segs{display:grid;grid-template-columns:repeat(42,1fr);gap:3px;height:22px}
+.segs i{background:#15171a;transition:background .2s,box-shadow .2s}.segs i.on{background:var(--ice);box-shadow:0 0 10px rgba(191,233,255,.7)}
+.segs i.on.a{background:var(--acc);box-shadow:0 0 10px rgba(255,91,58,.8)}
+.br{display:flex;justify-content:space-between;gap:12px}
+</style>
+<div id="boot" aria-label="Loading">
+  <div class="bc">
+    <div class="br m dim"><span>Pughalan A</span><span>Data hall 01 · Namakkal</span></div>
+    <h2 class="x">Powering up</h2>
+    <div class="segs" id="segs"></div>
+    <div class="br m"><span id="bst">Initialising racks</span><span id="bpc">0%</span></div>
+  </div>
+</div>
+
+<style>
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+body.nogl{background:radial-gradient(ellipse 90% 70% at 50% 0%,#1b2638,#050607 70%)}
+.vf{position:fixed;inset:14px;z-index:40;pointer-events:none}
+.vf i{position:absolute;width:22px;height:22px;border-color:rgba(241,240,234,.55);border-style:solid;border-width:0}
+.vf i:nth-child(1){top:0;left:0;border-top-width:1px;border-left-width:1px}.vf i:nth-child(2){top:0;right:0;border-top-width:1px;border-right-width:1px}
+.vf i:nth-child(3){bottom:0;left:0;border-bottom-width:1px;border-left-width:1px}.vf i:nth-child(4){bottom:0;right:0;border-bottom-width:1px;border-right-width:1px}
+.vf b{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px;opacity:.35}
+.vf b::before,.vf b::after{content:"";position:absolute;background:var(--ink)}.vf b::before{left:6px;top:0;width:1px;height:14px}.vf b::after{top:6px;left:0;height:1px;width:14px}
+.rec{position:absolute;top:-3px;left:50%;transform:translate(-50%,-100%);display:flex;gap:8px;align-items:center}
+.rec::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--acc);animation:rb 1.4s steps(1) infinite}@keyframes rb{50%{opacity:.2}}
+#cur{position:fixed;top:0;left:0;z-index:95;pointer-events:none;display:none}
+#cur .c{position:absolute;width:30px;height:30px;left:-15px;top:-15px;transition:all .35s cubic-bezier(.2,.8,.2,1)}
+#cur .c i{position:absolute;width:7px;height:7px;border-color:var(--ink);border-style:solid;border-width:0}
+#cur .c i:nth-child(1){top:0;left:0;border-top-width:1px;border-left-width:1px}#cur .c i:nth-child(2){top:0;right:0;border-top-width:1px;border-right-width:1px}
+#cur .c i:nth-child(3){bottom:0;left:0;border-bottom-width:1px;border-left-width:1px}#cur .c i:nth-child(4){bottom:0;right:0;border-bottom-width:1px;border-right-width:1px}
+#cur .d{position:absolute;width:4px;height:4px;left:-2px;top:-2px;background:var(--acc)}
+#cur .l{position:absolute;left:26px;top:12px;white-space:nowrap;color:var(--acc);opacity:0;transition:opacity .2s}
+#cur.on .c{width:58px;height:58px;left:-29px;top:-29px}#cur.on .l{opacity:1}#cur.on .c i{border-color:var(--acc)}
+@media (pointer:fine){#cur{display:block}body,a,button,[role=button]{cursor:none}}
+</style>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="vf" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></div>
+<div id="cur" aria-hidden="true"><div class="c"><i></i><i></i><i></i><i></i></div><div class="d"></div><span class="l m" id="curl"></span></div>
+
+<style>
+.top{position:fixed;top:26px;left:36px;right:36px;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:20px;transition:opacity .5s}
+.logo{display:flex;align-items:center;gap:12px}
+.logo b{font-stretch:125%;font-weight:800;font-size:15px;letter-spacing:.02em}
+.logo i{width:9px;height:9px;background:var(--acc);box-shadow:0 0 12px var(--acc)}
+.nv{display:flex;gap:26px}.nv a{color:var(--dim);transition:color .3s}.nv a:hover,.nv a.on{color:var(--ink)}
+.top .btn{min-height:40px}
+.rail{position:fixed;right:30px;top:50%;transform:translateY(-50%);z-index:45;display:grid;gap:16px;justify-items:end}
+.rail a{display:flex;align-items:center;gap:12px;color:var(--faint);transition:color .3s}
+.rail a span{opacity:0;transform:translateX(6px);transition:all .3s}
+.rail a i{width:14px;height:1px;background:currentColor;transition:width .3s}
+.rail a:hover span,.rail a.on span{opacity:1;transform:none}.rail a.on{color:var(--ink)}.rail a.on i{width:30px;background:var(--acc)}
+.rail a:hover{color:var(--ink)}
+.ro{position:fixed;left:36px;bottom:28px;z-index:45;display:flex;gap:22px;color:var(--dim)}
+.ro b{color:var(--ink);font-weight:500}
+.tip{position:fixed;right:36px;bottom:28px;z-index:45;color:var(--dim)}
+@media(max-width:900px){.nv,.rail,.tip{display:none}.top{left:22px;right:22px;top:22px}.ro{left:22px;bottom:22px;gap:14px}.vf{inset:10px}.rec{display:none}}
+</style>
+<header class="top">
+  <a href="#hero" class="logo" data-go="#hero"><i></i><b>PUGHALAN A</b></a>
+  <nav class="nv m" aria-label="Main"><a href="#about" data-go="#about">About</a><a href="#work" data-go="#work">Projects</a><a href="#exp" data-go="#exp">Experience</a><a href="#skills" data-go="#skills">Skills</a></nav>
+  <a class="btn hot" href="#contact" data-go="#contact" data-cur="Hire">Hire me</a>
+</header>
+<nav class="rail m" aria-label="Chapters" id="rail">
+  <a href="#hero" data-go="#hero" data-ch="hero"><span>Entrance</span><i></i></a>
+  <a href="#about" data-go="#about" data-ch="about"><span>About</span><i></i></a>
+  <a href="#work" data-go="#work" data-ch="work"><span>Project bays</span><i></i></a>
+  <a href="#exp" data-go="#exp" data-ch="exp"><span>Cable run</span><i></i></a>
+  <a href="#skills" data-go="#skills" data-ch="skills"><span>Inventory</span><i></i></a>
+  <a href="#contact" data-go="#contact" data-ch="contact"><span>Uplink</span><i></i></a>
+</nav>
+<div class="ro m" aria-hidden="true"><span>Z <b id="rz">+00.0</b> m</span><span>Alt <b id="ry">01.9</b> m</span><span id="rb">Entrance</span></div>
+<div class="tip m" aria-hidden="true"><span class="rec">Live</span></div>
+
+<main>
+<style>
+.blk{position:relative;z-index:2;min-height:120vh;display:flex;align-items:center;padding:120px 180px 120px 96px}
+.blk.R{justify-content:flex-end}.blk.C{justify-content:center;text-align:center}
+.pn{position:relative;width:min(520px,100%);padding:30px 32px;background:rgba(6,8,10,.62);border:1px solid var(--line);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2)}
+.pn::before,.pn::after{content:"";position:absolute;width:12px;height:12px;border:1px solid var(--acc)}
+.pn::before{top:-1px;left:-1px;border-right:0;border-bottom:0}.pn::after{bottom:-1px;right:-1px;border-left:0;border-top:0}
+.lb{display:flex;justify-content:space-between;gap:14px;color:var(--acc);margin-bottom:18px}
+.h{font-size:clamp(30px,3.4vw,50px);line-height:.98;margin:0 0 18px;text-wrap:balance}
+.p{color:#c6c7c9;margin:0 0 16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{padding:5px 10px;border:1px solid var(--line);font:12px var(--mono);color:#cfd0d2}
+@media(max-width:900px){.blk{padding:110px 18px 90px;align-items:flex-end;min-height:115vh}.blk.R,.blk.C{justify-content:center}.pn{padding:24px 22px;background:rgba(6,8,10,.78)}}
+</style>
+
+<style>
+#hero{min-height:100vh;min-height:100svh;padding:0;display:block}
+.hb{position:absolute;left:36px;right:36px;bottom:76px;display:flex;justify-content:space-between;align-items:flex-end;gap:30px}
+.hb h1{margin:0}
+.hb .role{font-size:clamp(34px,5.4vw,86px);line-height:.9;margin:0 0 16px;max-width:none;color:var(--ink)}
+.hb p{margin:0;max-width:46ch;color:#c6c7c9;font-size:clamp(15px,1.2vw,18px)}
+.down{display:grid;justify-items:end;gap:10px;color:var(--dim);text-align:right}
+.down i{display:block;width:1px;height:56px;background:linear-gradient(var(--acc),transparent);animation:dn 1.8s ease-in-out infinite;transform-origin:top}
+@keyframes dn{0%{transform:scaleY(0)}60%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+.now{position:absolute;top:84px;left:36px;color:var(--dim)}
+.nogl .hb::before{content:"PUGHALAN A";display:block}
+@media(max-width:900px){.hb{left:22px;right:22px;bottom:64px;flex-direction:column;align-items:flex-start}.down{display:none}.now{left:22px;top:72px}}
+</style>
+<section id="hero" data-cam="hero" data-ch="hero">
+  <div class="now m ho">Currently · Cloud Developer Intern at Zophrix</div>
+  <div class="hb">
+    <div>
+      <h1 class="sr">Pughalan A</h1>
+      <p class="role x ho">Cloud &amp; DevOps<br>Engineer</p>
+      <p class="ho">Final-year B.E. Computer Science. I build, containerise and deploy software, and I'm bringing that discipline to AI.</p>
+    </div>
+    <a class="down m ho" href="#about" data-go="#about" data-cur="Enter">Scroll to enter<br>the data hall<i></i></a>
+  </div>
+</section>
+
+<style>
+.pil{display:grid;gap:0;margin:6px 0 22px}
+.pil div{display:grid;grid-template-columns:110px 1fr;gap:14px;padding:12px 0;border-top:1px solid var(--line)}
+.pil b{font-stretch:125%;font-weight:700;font-size:14px;text-transform:uppercase}
+.pil span{color:#c6c7c9;font-size:15px}
+.st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;border-top:1px solid var(--line);padding-top:18px}
+.st b{display:block;font-size:clamp(28px,2.6vw,40px);line-height:1;margin-bottom:6px}
+.st span{font-size:12px}
+</style>
+<section id="about" data-ch="about">
+  <div class="blk L" data-cam="about1">
+    <div class="pn rv">
+      <div class="lb m"><span data-dec>About</span><span class="dim">Rack 00</span></div>
+      <h2 class="h x">I don't stop at "works on my machine".</h2>
+      <p class="p">I'm Pughalan, a Cloud and DevOps engineer from Namakkal in my final year of B.E. Computer Science. I care about the part most people skip: getting software off a laptop and running reliably in production.</p>
+      <p class="p" style="margin:0">Containers with Docker and Kubernetes, pipelines in Jenkins and GitHub Actions, infrastructure on AWS and Google Cloud. Now I'm bringing that deployment discipline to AI and ML.</p>
+    </div>
+  </div>
+  <div class="blk R" data-cam="about2">
+    <div class="pn rv">
+      <div class="lb m"><span data-dec>What I run on</span><span class="dim">3 stacks</span></div>
+      <div class="pil">
+        <div><b>Cloud</b><span>AWS (EC2, S3, IAM, VPC, EKS, Lex), Google Cloud, Cloudflare Workers</span></div>
+        <div><b>DevOps</b><span>Docker, Kubernetes, Helm, Terraform, Jenkins, GitHub Actions, Argo CD, Go</span></div>
+        <div><b>AI / ML</b><span>Python, PyTorch, TensorFlow, Scikit-learn, XGBoost, RAG with pgvector</span></div>
+      </div>
+      <div class="st">
+        <div><b class="x" data-count="8.50" data-dec2="2">8.50</b><span class="m dim">CGPA</span></div>
+        <div><b class="x" data-count="3">3</b><span class="m dim">Internships</span></div>
+        <div><b class="x">SIH'25</b><span class="m dim">Grand finalist</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.wi{max-width:720px}.wi h2{font-size:clamp(40px,6.4vw,104px);line-height:.92;margin:0 0 20px}
+.bay h3{font-size:clamp(30px,3vw,46px);line-height:.95;margin:0 0 12px}
+.bay .hd{font-size:clamp(18px,1.5vw,22px);line-height:1.3;margin:0 0 14px;color:var(--ink)}
+.bay ul{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:6px;color:#c6c7c9;font-size:15px}
+.bay li{display:grid;grid-template-columns:18px 1fr}.bay li::before{content:"";width:6px;height:6px;margin-top:9px;background:var(--ice);box-shadow:0 0 8px var(--ice)}
+.bay .ft{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+.arc{width:min(1100px,100%)}.arc h2{font-size:clamp(36px,5vw,80px);line-height:.92;margin:0 0 12px}
+.ag{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:26px;text-align:left}
+.ac{display:grid;gap:6px;align-content:start;padding:16px 18px;background:rgba(6,8,10,.7);border:1px solid var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:border-color .3s,background .3s}
+a.ac:hover{border-color:var(--acc);background:rgba(255,91,58,.06)}.ac b{font-stretch:112%;font-weight:700;font-size:16px}.ac span{color:#b9bbbe;font-size:14px;line-height:1.45}.ac em{font:11.5px var(--mono);font-style:normal;color:var(--acc);text-transform:uppercase;letter-spacing:.05em}
+</style>
+<section id="work" data-ch="work">
+  <div class="blk C" data-cam="bays">
+    <div class="wi rv"><div class="lb m" style="justify-content:center"><span data-dec>Project bays</span></div><h2 class="x">Eight bays.<br>Eight builds.</h2><p class="p">Every rack ahead holds a project from my GitHub. Keep scrolling and each one slides out of its rack.</p></div>
+  </div>
+  <div id="bays"></div>
+  <div class="blk C" data-cam="more"><div class="arc rv"><div class="lb m" style="justify-content:center"><span data-dec>More in the hall</span></div><h2 class="x">Ten more builds.</h2><p class="p">Hackathons, client work and experiments, all on GitHub.</p><div class="ag" id="arc"></div>
+   <a class="btn hot" href="https://github.com/pughal-prog" target="_blank" rel="noopener" style="margin-top:22px">All repositories ↗</a></div></div>
+</section>
+
+<style>
+.ex{width:min(760px,100%)}
+.ex h2{font-size:clamp(40px,5.6vw,90px);line-height:.92;margin:0 0 14px}
+.tags{display:grid;gap:12px;margin-top:30px;text-align:left}
+.tg{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:20px 22px;background:rgba(6,8,10,.62);border:1px solid var(--line);border-left:2px solid var(--acc);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.tg .k{color:var(--dim);display:grid;gap:4px;align-content:start}.tg .k b{color:var(--ice);font-weight:500}
+.tg h3{margin:0 0 2px;font-size:clamp(19px,1.6vw,24px);font-stretch:112%;font-weight:700}
+.tg .o{color:var(--dim);margin:0 0 10px}
+.tg ul{margin:0;padding-left:18px;color:#c6c7c9;font-size:15px;display:grid;gap:4px}
+@media(max-width:700px){.tg{grid-template-columns:1fr;gap:8px}}
+@media(max-width:900px){.bay .p{display:none}.bay ul{margin-bottom:12px}}
+</style>
+<section id="exp" data-ch="exp">
+  <div class="blk C" data-cam="exp1" style="min-height:80vh"><div class="ex rv"><div class="lb m" style="justify-content:center"><span data-dec>Cable run</span></div><h2 class="x">Every connection, traced.</h2><p class="p">Internships, hackathons and the degree that powers it all. Newest first.</p></div></div>
+  <div class="blk C" data-cam="exp2" style="align-items:flex-start;padding-top:0"><div class="ex"><div class="tags" id="tags"></div></div></div>
+</section>
+
+<style>
+.inv{width:min(1180px,100%)}
+.inv h2{font-size:clamp(40px,5.6vw,90px);line-height:.92;margin:0 0 12px}
+.racks{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:30px;text-align:left}
+.rk{background:rgba(6,8,10,.7);border:1px solid var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.rk header{padding:12px 14px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:8px}
+.rk header b{font-stretch:125%;font-weight:800;font-size:13px;text-transform:uppercase}
+.rk ol{list-style:none;margin:0;padding:6px 0}
+.rk li{display:grid;grid-template-columns:32px 1fr 8px;align-items:center;gap:8px;padding:6px 14px;font-size:14px;border-bottom:1px solid rgba(241,240,234,.05);transition:background .2s}
+.rk li:hover{background:rgba(255,91,58,.08)}
+.rk li em{font:11px var(--mono);font-style:normal;color:var(--faint)}
+.rk li i{width:6px;height:6px;border-radius:50%;background:var(--ice);box-shadow:0 0 6px var(--ice);animation:lb 2.4s steps(1) infinite}
+.rk li:nth-child(3n) i{animation-delay:.7s}.rk li:nth-child(4n) i{animation-delay:1.3s}
+@keyframes lb{90%{opacity:.25}}
+</style>
+<section id="skills" data-ch="skills">
+  <div class="blk C" data-cam="skills"><div class="inv rv"><div class="lb m" style="justify-content:center"><span data-dec>Inventory</span></div><h2 class="x">Rack inventory.</h2><p class="p">What's installed, rack by rack.</p><div class="racks" id="racks"></div></div></div>
+</section>
+
+<style>
+.ct{width:min(880px,100%)}
+.ct h2{font-size:clamp(46px,8.4vw,140px);line-height:.88;margin:0 0 24px}
+.mail{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:14px;font-size:clamp(20px,3vw,40px);font-stretch:110%;font-weight:600;border-bottom:1px solid rgba(241,240,234,.4);padding-bottom:6px;margin:10px 0 28px;overflow-wrap:anywhere;text-align:left}
+.mail small{font:12px var(--mono);color:var(--acc);text-transform:uppercase;letter-spacing:.06em}
+.cl{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.ft2{position:relative;z-index:2;display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;padding:0 96px 40px;color:rgba(241,240,234,.7)}
+.up h2{font-size:clamp(34px,5.8vw,104px);line-height:.9;margin:0;text-shadow:0 2px 30px rgba(0,0,0,.35)}
+@media(max-width:900px){.ft2{padding:0 22px 34px}}
+</style>
+<section id="contact" data-ch="contact">
+  <div class="blk C up" data-cam="up1" style="min-height:110vh"><div class="rv"><div class="lb m" style="justify-content:center"><span data-dec>Uplink established</span></div><h2 class="x">From the server room<br>to the cloud.</h2></div></div>
+  <div class="blk C" data-cam="up2" style="min-height:110vh">
+    <div class="ct pn rv" style="width:min(880px,100%);text-align:center">
+      <div class="lb m" style="justify-content:center"><span data-dec>Contact</span></div>
+      <h2 class="x">Ready to deploy.</h2>
+      <p class="p" style="max-width:56ch;margin:0 auto 10px">I graduate in 2027 and I'm looking for Cloud, DevOps and ML platform roles. If your team ships to production, I'd like to help it ship faster.</p>
+      <button class="mail" id="mail" data-cur="Copy"><span>pughalanarulmani@gmail.com</span><small id="mailS">Copy</small></button>
+      <div class="cl">
+        <a class="btn hot" href="mailto:pughalanarulmani@gmail.com">Email me ↗</a>
+        <a class="btn" href="https://www.linkedin.com/in/pughalan-a-5a14962b8/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="btn" href="https://github.com/pughal-prog" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+      <p class="m dim" style="margin:20px 0 0">+91 99442 42290 · Namakkal, Tamil Nadu</p>
+    </div>
+  </div>
+  <div class="ft2 m"><span>© 2026 Pughalan A</span><span id="clock">IST</span><span>Procedural 3D · Three.js</span><a href="#hero" data-go="#hero">Back to entrance ↑</a></div>
+</section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+{
+/* ============ content ============ */
+const GH='https://github.com/pughal-prog/';
+const P=[
+{name:'InfraBisect',cat:'DevOps tool · Go',shape:'bisect',repo:'infrabisect',head:'git bisect for production infrastructure.',
+ desc:'When something breaks after a day of Terraform applies, Helm upgrades, manifest commits and feature-flag changes, InfraBisect replays them in a throwaway environment and finds the change that caused it in about log2(N) steps.',
+ hl:['Merges git, Helm and flag changes into one timeline','Binary-searches the timeline in a disposable kind cluster or dry mode','Ships as a CLI, a Docker image and a GitHub Action, with CI and release workflows'],stack:['Go','Kubernetes','Helm','Terraform','GitHub Actions']},
+{name:'DevOpsForge',cat:'Platform engineering',shape:'crates',repo:'DevOpsForge',head:'An internal developer platform for microservices on AWS.',
+ desc:'A self-service platform to create, build, secure, provision, deploy and monitor services: CI/CD pipelines, a Terraform generator for VPC, EKS, RDS, S3 and ECR, Helm charts per environment, GitOps with Argo CD and a DevSecOps desk.',
+ hl:['Kubernetes manifests with HPA, RBAC, network policies and ingress','Helm values for dev, staging and production','Prometheus, Loki and Alertmanager; Trivy, Checkov and Bandit scans'],stack:['AWS EKS','Terraform','Helm','Argo CD','Prometheus','React','FastAPI']},
+{name:'CloudSentinel AI',cat:'Cloud security · ML',shape:'sentinel',repo:'cloud_sentinal_AI',head:'Predicts cloud failures and maps attack paths.',
+ desc:'Collects live EC2 metrics with boto3, trains models to predict failure risk, and runs a decision engine that recommends or applies a fix only with approval. It also turns IAM misconfigurations into an attack graph showing privilege escalation and data-exfiltration paths.',
+ hl:['AWS metric collection and preprocessing pipeline','Scikit-learn risk models with an approval-gated decision engine','NetworkX attack-path analysis of IAM misconfigurations, with a Flask dashboard'],stack:['Python','AWS','boto3','Scikit-learn','NetworkX','Flask']},
+{name:'CrowdSafe AI',cat:'Final-year project · CV',shape:'crowd',repo:'CrowdSafe-AI',head:'Stampede early warning from CCTV.',
+ desc:'Watches video, estimates head counts and density per zone with CSRNet, classifies the crowd level, forecasts build-up for the next few minutes, explains predictions with Grad-CAM heatmaps and sends SMS alerts before a zone turns critical.',
+ hl:['CSRNet density maps and zone-wise persons per square metre','LSTM forecast of the next 5 to 10 minutes','Grad-CAM explainability, FastAPI server, live dashboard and SMS alerts'],stack:['PyTorch','OpenCV','CSRNet','LSTM','FastAPI']},
+{name:'AI Chatbot Platform',cat:'Full DevOps pipeline',shape:'loop',repo:'chatbot',head:'A chatbot shipped through a complete DevOps pipeline.',
+ desc:'A scalable chatbot built on AWS Lex with a Node.js backend and React frontend, containerised with Docker, tested and scanned in Jenkins with SonarQube and Trivy, provisioned on EKS with Terraform and monitored with CloudWatch.',
+ hl:['AWS Lex and Lambda for the conversational layer','Jenkins CI/CD with SonarQube quality gates and Trivy scans','Terraform-provisioned EKS, Kubernetes deployments and CloudWatch'],stack:['AWS Lex','Node.js','React','Jenkins','Terraform','Kubernetes']},
+{name:'EpiSat 2.0',cat:'Satellite AI · Health',shape:'orbit',repo:'episat',head:'Satellite signals turned into disease early warnings.',
+ desc:'Combines satellite remote sensing and climate data with Random Forest and XGBoost models to flag vector-borne disease risk at a 500 m grid, served through FastAPI and a Next.js command centre with a 3D map.',
+ hl:['Feature engineering on satellite and climate signals','Random Forest and XGBoost risk models with backtesting','FastAPI risk APIs, Next.js dashboard, Docker and CI'],stack:['Python','XGBoost','FastAPI','Next.js','Docker']},
+{name:'Lenny Growth Assistant',cat:'RAG · LLM',shape:'vector',repo:'llm-project',head:'Grounded answers with citations, from podcast transcripts.',
+ desc:'A full-stack RAG app that chunks and embeds podcast transcripts into PostgreSQL with pgvector, answers growth questions with verifiable citations, and runs locally on Ollama or switches to Claude or GPT-4o through config.',
+ hl:['Chunking, embeddings and pgvector cosine search','Provider switch between local Ollama and cloud LLMs','Dockerised backend and frontend with acceptance tests'],stack:['Python','pgvector','Ollama','React','Docker']},
+{name:'Radar Image Colorization',cat:'SIH 2025 · Grand finalist',shape:'radar',repo:'',head:'Grey radar scans turned into weather you can read.',
+ desc:'Built for Smart India Hackathon 2025: image processing that converts grayscale radar output into meaningful colour, making rain intensity and storm movement easier to interpret.',
+ hl:['Grayscale radar data to colour','For meteorology: rain intensity and storm tracking','Selected for the SIH 2025 Grand Finale'],stack:['Image Processing','Radar Data','SIH 2025']}];
+const MORE=[
+['Manganese AI Prospectivity','SIH 2026 · PyTorch VGG19 on Sentinel-2 patches with supply-shortfall forecasting','SIH-2026'],
+['GLOF Early Warning','Glacial lake flood risk: Earth Engine NDWI, Random Forest, Streamlit','ssn_hackathon'],
+['Maya, Voice AI Agent','Outbound collections agent: Vapi, GPT-4o, Deepgram, ElevenLabs, Express','kapture-finance'],
+['Urja Meter Gateway','FastAPI REST gateway over a legacy smart-meter portal, with OpenAPI docs','urja-meter-gateway'],
+['Global Sports Academy','Web and mobile platform: React, Hono on Cloudflare Workers, D1, Expo','gsa'],
+['Radiant Voice Assistant','Multilingual phone assistant for job seekers, with SMS and WhatsApp replies','radiant-voice-assist'],
+['Jenkins to EKS Pipeline','Jenkins builds, pushes to Docker Hub and deploys to EKS; Terraform infra','devops-pro'],
+['College Event Platform','React, Node.js, MongoDB, JWT roles, Docker and Jenkins','event-management-system'],
+['Inventory Management','Oracle APEX modules with SQL and PL/SQL procedures and triggers',''],
+['Deliso','Responsive food delivery web app, live on Vercel','deliso']];
+const EXP=[
+{d:'Apr 2026 · now',k:'Live',t:'Cloud Developer Intern',o:'Zophrix Private Ltd, Chennai',b:['Built and contributed to real-world applications that improved system efficiency','Applied data structures and algorithms to problem-solving','Worked on scalable development; improved debugging and reduced errors']},
+{d:'2025',k:'Finalist',t:'Smart India Hackathon 2025',o:'Radar Image Colorization · Grand Finale',b:['Converted grayscale radar output into readable colour','Focused on rain intensity and storm tracking']},
+{d:'Jun to Aug 2025',k:'Intern',t:'Frontend Developer Intern',o:'NSIC Ekkatuthangal, Chennai',b:['Cleaned and analysed healthcare data','Built data visualisations for monthly team reports','Found patient-feedback trends that led to a 15% improvement in user satisfaction']},
+{d:'Jan to Feb 2025',k:'Intern',t:'Junior Web Developer Intern',o:'Ziga InfoTech, Chennai',b:['Built responsive pages in HTML, CSS and JavaScript, improving UI consistency and load speed','Integrated APIs to connect frontend modules with backend services']},
+{d:'2024',k:'Hackathon',t:'Smart India Hackathon 2024',o:'Smart Yoga Mat',b:['Designed an eco-friendly yoga mat prototype using jute and cotton']},
+{d:'2023 to 2027',k:'Degree',t:'B.E. Computer Science and Engineering',o:'Dhaanish Ahmed College of Engineering · CGPA 8.50',b:['Data Structures, Web Development, Databases, Cloud Computing']}];
+const RK=[['A','Cloud',['AWS EC2 · S3 · IAM · VPC','AWS EKS','AWS Lex & Lambda','CloudWatch','Google Cloud','Cloudflare Workers','Vercel']],
+['B','DevOps',['Docker','Kubernetes','Helm','Terraform','Jenkins','GitHub Actions','Argo CD']],
+['C','Observe & secure',['Prometheus','Loki','Trivy','SonarQube','Checkov','Linux']],
+['D','AI / ML',['Python','PyTorch','TensorFlow','Scikit-learn','XGBoost','RAG · pgvector','Grad-CAM']],
+['E','Backend',['Go','FastAPI','Flask','Node.js','Express','REST APIs']],
+['F','Frontend & data',['React','Next.js','TypeScript','PostgreSQL','MongoDB','Oracle · PL/SQL']]];
+const BAYZ=[-5,-11,-17,-23,-29,-35,-41,-47],SIDE=[-1,1,-1,1,-1,1,-1,1];
+
+/* ============ hologram shapes ============ */
+const R=Math.random,TAU=Math.PI*2;
+const G=()=>{let u=0;while(!u)u=R();return Math.sqrt(-2*Math.log(u))*Math.cos(TAU*R())};
+const dir=()=>{const u=R()*2-1,t=R()*TAU,s=Math.sqrt(1-u*u);return[s*Math.cos(t),u,s*Math.sin(t)]};
+const hs=n=>{const x=Math.sin(n*12.9898)*43758.5453;return x-Math.floor(x)};
+const mk=(n,fn)=>{const a=new Float32Array(n*3);for(let i=0;i<n;i++){const p=fn();a[i*3]=p[0];a[i*3+1]=p[1];a[i*3+2]=p[2]}return a};
+function box(C,h){const c=C[Math.floor(R()*C.length)],p=[0,0,0],ax=Math.floor(R()*3);
+ if(R()<.72){p[ax]=(R()*2-1)*h;p[(ax+1)%3]=R()<.5?-h:h;p[(ax+2)%3]=R()<.5?-h:h}else{p[ax]=R()<.5?-h:h;p[(ax+1)%3]=(R()*2-1)*h;p[(ax+2)%3]=(R()*2-1)*h}return[c[0]+p[0],c[1]+p[1],c[2]+p[2]]}
+const CR=(()=>{const H=[[3,2,1],[2,3,2],[1,2,2]],C=[];for(let x=0;x<3;x++)for(let z=0;z<3;z++)for(let k=0;k<H[x][z];k++)C.push([(x-1)*.71,-1.05+.31+k*.71,(z-1)*.71]);return C})();
+const F={
+sentinel:()=>{const r=R();if(r<.56){const d=dir(),a=Math.atan2(d[2],d[0]),k=1.32+.07*Math.sin(a*6+d[1]*9);return[d[0]*k,d[1]*k,d[2]*k]}
+ if(r<.84){const t=R()*TAU,tl=R()<.5?.5:-.7,x=Math.cos(t)*2,z=Math.sin(t)*2;return[x,-z*Math.sin(tl),z*Math.cos(tl)]}const d=dir(),k=.4*Math.cbrt(R());return[d[0]*k,d[1]*k,d[2]*k]},
+loop:()=>{const t=R()*TAU,q=1+Math.sin(t)**2,d=dir(),w=.2*Math.sqrt(R());return[2.4*Math.cos(t)/q+d[0]*w,2.4*Math.sin(t)*Math.cos(t)/q+d[1]*w,.45*Math.sin(t)+d[2]*w]},
+radar:()=>{const r=R();let x,y=0,z;if(r<.4){const k=(1+Math.floor(R()*5))*.42,t=R()*TAU;x=Math.cos(t)*k;z=Math.sin(t)*k}
+ else if(r<.72){const a=-Math.pow(R(),1.7)*1.15,k=Math.sqrt(R())*2.1;x=Math.cos(a)*k;z=Math.sin(a)*k}
+ else{const c=[[1.05,.55],[-.6,1.15],[-1,-.75],[.3,-1.3]][Math.floor(R()*4)];x=c[0]+G()*.2;z=c[1]+G()*.2;y=Math.abs(G())*.12}const c=Math.cos(-.5),s=Math.sin(-.5);return[x,y*c-z*s,y*s+z*c]},
+cloud:()=>{const S=[[-1.05,-.1,0,.78],[0,.3,0,1.05],[1.05,-.05,.05,.8],[.5,-.25,.45,.62],[-.45,-.25,-.4,.62]];
+ if(R()<.8){const s=S[Math.floor(R()*S.length)],d=dir(),k=s[3]*(.72+.28*Math.sqrt(R()));return[s[0]+d[0]*k,s[1]+d[1]*k+.5,s[2]+d[2]*k]}const L=Math.floor(R()*50);return[(hs(L)-.5)*2.6,-.3-R()*1.8,(hs(L+9)-.5)*1.2]},
+crates:()=>box(CR,.31),
+bisect:()=>{const L=Math.floor(Math.pow(R(),.7)*5),n=1<<L,k=Math.floor(R()*n),x=((k+.5)/n-.5)*3.6,y=1.3-L*.65;
+ if(R()<.55){const d=dir(),w=.09*Math.cbrt(R());return[x+d[0]*w,y+d[1]*w,d[2]*w]}if(L===0){const d=dir();return[d[0]*.1,1.3+d[1]*.1,d[2]*.1]}
+ const px=((Math.floor(k/2)+.5)/(n/2)-.5)*3.6,t=R();return[px+(x-px)*t,y+.65*(1-t),0]},
+crowd:()=>{const pk=[[-.8,.5,1],[.7,-.3,1.4],[.2,.9,.7],[-.3,-.9,.9]];if(R()<.7){const c=pk[Math.floor(R()*4)],x=c[0]+G()*.32,z=c[1]+G()*.32,h=c[2]*Math.exp(-((x-c[0])**2+(z-c[1])**2)/.18);return[x,-1+h*R(),z]}
+ const x=(R()*2-1)*1.9,z=(R()*2-1)*1.9;return[x,-1,z]},
+orbit:()=>{const r=R();if(r<.62){const d=dir();return[d[0]*1.35,d[1]*1.35,d[2]*1.35]}if(r<.9){const t=R()*TAU,k=2.1;return[Math.cos(t)*k,Math.sin(t)*k*.35,Math.sin(t)*k*.94]}
+ const a=1.1,d=dir(),w=.16*Math.cbrt(R());return[Math.cos(a)*2.1+d[0]*w,Math.sin(a)*2.1*.35+d[1]*w,Math.sin(a)*2.1*.94+d[2]*w]},
+vector:()=>{const C=[[-1,.6,.2],[1,.8,-.4],[.2,-.7,.8],[-.6,-.5,-.9],[1.1,-.4,.5]];const c=C[Math.floor(R()*5)];if(R()<.9)return[c[0]+G()*.22,c[1]+G()*.22,c[2]+G()*.22];const e=C[Math.floor(R()*5)],t=R();return[c[0]+(e[0]-c[0])*t,c[1]+(e[1]-c[1])*t,c[2]+(e[2]-c[2])*t]},
+pin:()=>{const r=R(),cy=.55;if(r<.55){let d=dir();for(let n=0;n<6&&d[1]*.75+cy<.2;n++)d=dir();return[d[0]*.75,d[1]*.75+cy,d[2]*.75]}
+ if(r<.78){const t=Math.sqrt(R()),k=.66*t,a=R()*TAU;return[Math.cos(a)*k,-1.15+t*1.35,Math.sin(a)*k]}if(r<.86){const d=dir();return[d[0]*.26,d[1]*.26+cy,d[2]*.26]}
+ const k=[.55,.95,1.4][Math.floor(R()*3)],a=R()*TAU;return[Math.cos(a)*k,-1.22,Math.sin(a)*k]}};
+window.HOLO=P.map(p=>mk(1500,F[p.shape]));
+
+/* ============ DOM ============ */
+const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,FINE=matchMedia('(pointer:fine)').matches;
+$('#bays').innerHTML=P.map((p,i)=>`<div class="blk ${SIDE[i]<0?'R':'L'}" data-cam="bay${i}"><article class="pn bay rv">
+ <div class="lb m"><span data-dec>Bay ${String(i+1).padStart(2,'0')}</span><span class="dim">${esc(p.cat)}</span></div>
+ <h3 class="x">${esc(p.name)}</h3><p class="hd">${esc(p.head)}</p><p class="p">${esc(p.desc)}</p>
+ <ul>${p.hl.map(h=>`<li>${esc(h)}</li>`).join('')}</ul><div class="chips">${p.stack.map(s=>`<span>${esc(s)}</span>`).join('')}</div>
+ <div class="ft"><span class="m dim">Rack ${SIDE[i]<0?'L':'R'}-${String(Math.round(-BAYZ[i]/.62)).padStart(3,'0')}</span><a class="btn" href="${GH+(p.repo||'')}" target="_blank" rel="noopener" data-cur="Source">${p.repo?'Repository':'GitHub'} ↗</a></div></article></div>`).join('');
+$('#arc').innerHTML=MORE.map(m=>m[2]?`<a class="ac" href="${GH+m[2]}" target="_blank" rel="noopener" data-cur="Repo"><b>${esc(m[0])}</b><span>${esc(m[1])}</span><em>${m[2]} ↗</em></a>`:`<div class="ac"><b>${esc(m[0])}</b><span>${esc(m[1])}</span><em>Resume project</em></div>`).join('');
+$('#tags').innerHTML=EXP.map(e=>`<div class="tg rv2"><div class="k m"><b>${e.k}</b><span>${e.d}</span></div><div><h3>${esc(e.t)}</h3><p class="o m">${esc(e.o)}</p><ul>${e.b.map(b=>`<li>${esc(b)}</li>`).join('')}</ul></div></div>`).join('');
+$('#racks').innerHTML=RK.map(([id,n,ss])=>`<div class="rk rv2"><header><b>Rack ${id} · ${n}</b><span class="m dim">${ss.length}U</span></header><ol>${ss.map((s,i)=>`<li><em>U${String(i+1).padStart(2,'0')}</em><span>${esc(s)}</span><i></i></li>`).join('')}</ol></div>`).join('');
+
+/* ============ boot ============ */
+const segs=$('#segs');segs.innerHTML='<i></i>'.repeat(42);const SG=$$('i',segs);
+let glReady=false,bootP=0,booted=false;const t0=performance.now();
+window.UI={glReady(){glReady=true},glFail(){document.body.classList.add('nogl');glReady=true}};
+setTimeout(()=>{if(!window.GL)window.UI.glFail()},10000);
+const msgs=['Initialising racks','Patching fiber','Spinning up blades','Syncing uplink'];
+function bootLoop(){if(booted)return;const el=performance.now()-t0;bootP=Math.min(glReady?1:.9,el/1800);
+ const n=Math.round(bootP*42);SG.forEach((s,i)=>{s.classList.toggle('on',i<n);s.classList.toggle('a',i===n-1)});$('#bpc').textContent=Math.round(bootP*100)+'%';$('#bst').textContent=msgs[Math.min(3,Math.floor(bootP*4))];
+ if(bootP>=1&&glReady)return setTimeout(finish,250);requestAnimationFrame(bootLoop)}
+bootLoop();$('#boot').addEventListener('click',()=>{glReady=true;finish()});
+
+/* ============ smooth scroll ============ */
+const hasG=!!(window.gsap&&window.ScrollTrigger);if(hasG){gsap.registerPlugin(ScrollTrigger)}
+let lenis=null;
+if(window.Lenis&&!RM){lenis=new Lenis({lerp:.07,smoothWheel:true,wheelMultiplier:.85});lenis.stop();
+ if(hasG){lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}else{const r=t=>{lenis.raf(t);requestAnimationFrame(r)};requestAnimationFrame(r)}}
+function go(sel){const el=$(sel);if(!el)return;if(lenis)lenis.scrollTo(el,{duration:2.4,easing:t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2});else el.scrollIntoView({behavior:RM?'auto':'smooth'})}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(a){e.preventDefault();go(a.dataset.go)}});
+
+function finish(){if(booted)return;booted=true;$('#boot').classList.add('off');document.body.classList.remove('lock');lenis&&lenis.start();
+ try{window.GL&&window.GL.power()}catch(e){}
+ if(hasG){gsap.from('.ho',{y:30,opacity:0,duration:1.4,stagger:.12,ease:'expo.out',delay:1.2});ScrollTrigger.refresh()}refresh()}
+
+/* ============ camera anchors ============ */
+let A=[];
+function refresh(){A=$$('[data-cam]').map(el=>{const r=el.getBoundingClientRect(),y=(lenis?lenis.scroll:scrollY)+r.top+Math.min(r.height,innerHeight*1.2)/2;return{y,k:el.dataset.cam}})}
+addEventListener('resize',()=>setTimeout(refresh,120));addEventListener('load',refresh);document.fonts&&document.fonts.ready.then(refresh);
+if(hasG)ScrollTrigger.addEventListener('refresh',refresh);
+const sm=t=>t*t*(3-2*t);
+function camState(){const c=(lenis?lenis.scroll:scrollY)+innerHeight/2;if(!A.length)refresh();
+ if(c<=A[0].y)return{a:A[0].k,b:A[0].k,t:0};const L=A[A.length-1];if(c>=L.y)return{a:L.k,b:L.k,t:0};
+ for(let i=0;i<A.length-1;i++)if(c<A[i+1].y){const t=(c-A[i].y)/(A[i+1].y-A[i].y);return{a:A[i].k,b:A[i+1].k,t:sm(Math.min(1,Math.max(0,(t-.18)/.64)))}}}
+
+/* ============ animations ============ */
+const CH='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#/';
+function decode(el){if(RM||el._d)return;el._d=1;const txt=el.textContent,t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/700);let s='';for(let i=0;i<txt.length;i++)s+=(i<txt.length*k||txt[i]===' ')?txt[i]:CH[(Math.random()*CH.length)|0];el.textContent=s;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+if(hasG){
+ $$('.rv').forEach(el=>{gsap.from(el,{clipPath:'inset(0 0 100% 0)',y:40,duration:1.3,ease:'expo.out',scrollTrigger:{trigger:el,start:'top 82%',onEnter:()=>$$('[data-dec]',el).forEach(decode)}});
+  gsap.from(el.children,{y:24,opacity:0,duration:1,stagger:.07,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 80%'}})});
+ $$('.rv2').forEach(el=>gsap.from(el,{x:-30,opacity:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%'}}));
+ $$('[data-count]').forEach(b=>{const t=+b.dataset.count,d=+(b.dataset.dec2||0),o={v:0};ScrollTrigger.create({trigger:b,start:'top 90%',once:true,onEnter:()=>gsap.to(o,{v:t,duration:1.6,ease:'power2.out',onUpdate:()=>b.textContent=o.v.toFixed(d)})})});
+}
+
+/* ============ chapters, readouts, cursor ============ */
+const chs=$$('[data-ch]').filter(e=>e.tagName==='SECTION'),rl=$$('#rail a'),nvA=$$('.nv a'),rz=$('#rz'),ry=$('#ry'),rb=$('#rb');
+let lastCh='';
+function tick(){const s=camState();try{window.GL&&window.GL.cam(s)}catch(e){console.error(e)}
+ const mid=innerHeight*.5;let ch='hero';for(const c of chs){const r=c.getBoundingClientRect();if(r.top<=mid)ch=c.id}
+ if(ch!==lastCh){lastCh=ch;rl.forEach(a=>a.classList.toggle('on',a.dataset.ch===ch));nvA.forEach(a=>a.classList.toggle('on',a.dataset.go==='#'+ch))}
+ const g=window.GLpos;if(g){rz.textContent=(g.z>=0?'+':'−')+Math.abs(g.z).toFixed(1).padStart(4,'0');ry.textContent=g.y.toFixed(1).padStart(4,'0');rb.textContent=g.label}}
+if(hasG)gsap.ticker.add(tick);else(function f(){tick();requestAnimationFrame(f)})();
+if(FINE){const cu=$('#cur'),cl=$('#curl');let x=-99,y=-99,cx=x,cy=y;addEventListener('mousemove',e=>{x=e.clientX;y=e.clientY});
+ (function f(){cx+=(x-cx)*.22;cy+=(y-cy)*.22;cu.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(f)})();
+ document.addEventListener('mouseover',e=>{const t=e.target.closest('a,button,[data-cur]');cu.classList.toggle('on',!!t);cl.textContent=t?(t.dataset.cur||'Open'):''})}
+$('#mail').onclick=()=>{const s=$('#mailS');try{navigator.clipboard.writeText('pughalanarulmani@gmail.com').then(()=>{s.textContent='Copied ✓';setTimeout(()=>s.textContent='Copy',1800)},()=>s.textContent='Select to copy')}catch(e){s.textContent='Select to copy'}};
+const fmt=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit'});const ck=()=>$('#clock').textContent='Namakkal '+fmt.format(new Date())+' IST';ck();setInterval(ck,30000);
+window.BAYS={BAYZ,SIDE,P};
+}
+</script>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+import {ShaderPass} from 'three/addons/postprocessing/ShaderPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+const UI=window.UI,{BAYZ,SIDE,P}=window.BAYS;
+try{init()}catch(e){console.error(e);UI.glFail()}
+
+function init(){
+const mob=innerWidth<900,cv=document.getElementById('gl');
+const ren=new THREE.WebGLRenderer({canvas:cv,antialias:!mob,powerPreference:'high-performance'});
+const DPR=Math.min(devicePixelRatio,mob?1.5:1.6);ren.setPixelRatio(DPR);ren.setSize(innerWidth,innerHeight);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x030405);
+const FOGIN=new THREE.Color(0x05070a),FOGOUT=new THREE.Color(0x5a5f78);
+scene.fog=new THREE.FogExp2(FOGIN.clone(),.042);
+const cam=new THREE.PerspectiveCamera(mob?62:50,innerWidth/innerHeight,.05,1200);cam.position.set(0,1.9,14);
+const FOG={uFogD:{value:.042},uFogC:{value:scene.fog.color}};
+const T={value:0},POW={value:0};
+const FOGF=`uniform float uFogD;uniform vec3 uFogC;vec3 fogit(vec3 c,vec3 w){float d=length(w-cameraPosition);return mix(c,uFogC,1.-exp(-uFogD*uFogD*d*d));}`;
+const H21='float h21(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}';
+
+/* ---------- racks (instanced, LED shader) + mirrored reflections ---------- */
+const rows=[-10.4,-6.4,-2.25,2.25,6.4,10.4],Z0=3,DZ=.62,NZ=105,ms=[],seeds=[];
+const dm=new THREE.Object3D();
+for(const x of rows)for(let k=0;k<NZ;k++){const z=Z0-k*DZ;if(Math.abs(x)<3&&BAYZ.some((b,i)=>Math.abs(b-z)<.31&&Math.sign(x)===SIDE[i]))continue;
+ dm.position.set(x,1.22,z);dm.rotation.set(0,x<0?Math.PI/2:-Math.PI/2,0);dm.scale.set(1,1,1);dm.updateMatrix();ms.push(dm.matrix.clone());seeds.push(Math.random())}
+const rackGeo=new THREE.BoxGeometry(.58,2.44,1.1);
+function rackMat(refl){return new THREE.ShaderMaterial({side:refl?THREE.DoubleSide:THREE.FrontSide,uniforms:{uT:T,uPow:POW,uRefl:{value:refl?.32:1},...FOG},
+ vertexShader:`attribute float aSeed;varying vec2 vUv;varying vec3 vN,vW;varying float vS;void main(){vUv=uv;vN=normal;vS=aSeed;vec4 w=modelMatrix*instanceMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,
+ fragmentShader:`uniform float uT,uPow,uRefl;${FOGF}${H21}varying vec2 vUv;varying vec3 vN,vW;varying float vS;
+ void main(){vec3 col=vec3(.006,.007,.009)*(.6+.8*vUv.y);
+  if(vN.z>.5){vec2 uv=vUv;float U=40.,ui=floor(uv.y*U),fy=fract(uv.y*U),h=h21(vec2(ui,vS*91.)),occ=step(.16,h);
+   float bev=smoothstep(0.,.1,fy)*smoothstep(1.,.9,fy);col=mix(vec3(.008,.009,.011),vec3(.02,.022,.027),bev*occ);
+   float on=clamp(uPow*95.-(4.-vW.z)-h*8.,0.,1.);
+   col+=step(.36,uv.x)*step(uv.x,.88)*step(.42,fy)*step(fy,.58)*step(.55,h)*occ*vec3(.03,.06,.09)*on;
+   for(int k=0;k<3;k++){float cx=.13+float(k)*.055;float d=length(vec2((uv.x-cx)/.016,(fy-.5)/.17));float led=smoothstep(1.,.4,d);
+    float b=step(.38,h21(vec2(ui*7.+float(k),floor(uT*(.6+h*4.)+vS*13.))));float al=step(.985,h21(vec2(ui+vS*7.,float(k)+3.)));
+    vec3 lc=k==0?vec3(.45,.85,1.):vec3(.85,.92,1.);lc=mix(lc,vec3(1.,.22,.1),al);col+=led*b*occ*on*lc*3.2;}
+   float edge=smoothstep(.012,0.,abs(uv.x-.065))*on;col+=edge*vec3(.15,.32,.45)*(.55+.45*sin(vW.z*.8+uT*.7));
+   float fr=max(step(uv.x,.04)+step(.96,uv.x),step(uv.y,.02)+step(.985,uv.y));col=mix(col,vec3(.025,.027,.03),clamp(fr,0.,1.));}
+  col=fogit(col,vW);if(uRefl<1.){col*=uRefl*smoothstep(-2.6,0.,vW.y);}gl_FragColor=vec4(col,1.);}`})}
+function inst(geo,mat,M,flip,attr){const m=new THREE.InstancedMesh(geo,mat,M.length),f=new THREE.Matrix4().makeScale(1,-1,1);
+ M.forEach((x,i)=>m.setMatrixAt(i,flip?f.clone().multiply(x):x));if(attr)geo.setAttribute('aSeed',new THREE.InstancedBufferAttribute(new Float32Array(attr),1));m.frustumCulled=false;return m}
+scene.add(inst(rackGeo,rackMat(false),ms,false,seeds));
+const rackGeoR=rackGeo.clone();scene.add(inst(rackGeoR,rackMat(true),ms,true,seeds));
+
+/* ---------- ceiling light strips (+ reflections) ---------- */
+const sM=[];for(const x of [0,-4.3,4.3,-8.4,8.4])for(let z=3;z>-62;z-=3.2){dm.position.set(x,4.38,z);dm.rotation.set(0,0,0);dm.scale.set(1,1,1);dm.updateMatrix();sM.push(dm.matrix.clone())}
+const stripGeo=new THREE.BoxGeometry(.16,.03,2.2);
+const stripMat=new THREE.MeshBasicMaterial({color:new THREE.Color(1.6,1.75,1.9),transparent:true,opacity:0});
+const stripMatR=new THREE.MeshBasicMaterial({color:new THREE.Color(.5,.55,.6),transparent:true,opacity:0,side:THREE.DoubleSide});
+scene.add(inst(stripGeo,stripMat,sM,false));scene.add(inst(stripGeo.clone(),stripMatR,sM,true));
+
+/* ---------- floor (semi transparent over reflections) ---------- */
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(40,110),new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{uPow:POW,...FOG},
+ vertexShader:'varying vec3 vW;void main(){vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}',
+ fragmentShader:`uniform float uPow;${FOGF}varying vec3 vW;void main(){vec2 g=abs(fract(vW.xz/.6)-.5);float ln=smoothstep(.485,.5,max(g.x,g.y));
+  vec2 pf=fract(vW.xz/.06)-.5;float perf=step(abs(vW.x),1.5)*smoothstep(.25,.15,length(pf))*.5;
+  vec3 c=vec3(.012,.013,.015)+ln*vec3(.03,.035,.04)+perf*vec3(.01,.02,.03)*uPow;float a=.74-perf*.2;
+  float lane=smoothstep(1.6,0.,abs(vW.x))*.02*uPow;c+=lane*vec3(.6,.8,1.);gl_FragColor=vec4(fogit(c,vW),a);}`}));
+floor.rotation.x=-Math.PI/2;floor.position.set(0,0,-30);floor.renderOrder=2;scene.add(floor);
+
+/* ---------- ceiling with shaft opening, walls, gantry ---------- */
+const dark=new THREE.MeshBasicMaterial({color:0x0b0c0e,side:THREE.DoubleSide});
+const roof=(x0,x1,z0,z1)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(x1-x0,z0-z1),dark);m.rotation.x=Math.PI/2;m.position.set((x0+x1)/2,4.42,(z0+z1)/2);scene.add(m)};
+roof(-16,16,7,-64);roof(-16,16,-70,-84);roof(-16,-2.8,-64,-70);roof(2.8,16,-64,-70);
+for(const x of [-16,16]){const w=new THREE.Mesh(new THREE.PlaneGeometry(91,4.42),dark);w.rotation.y=Math.PI/2;w.position.set(x,2.21,-38.5);scene.add(w)}
+const fac=new THREE.Mesh(new THREE.PlaneGeometry(32,40),dark);fac.position.set(0,24.42,7);scene.add(fac);
+const metal=new THREE.MeshBasicMaterial({color:0x15171a});
+for(const x of [-4.4,4.4]){const p=new THREE.Mesh(new THREE.BoxGeometry(.22,4.42,.22),metal);p.position.set(x,2.21,5);scene.add(p)}
+const beam=new THREE.Mesh(new THREE.BoxGeometry(9.02,.2,.22),metal);beam.position.set(0,4.32,5);scene.add(beam);
+const trayMat=new THREE.LineBasicMaterial({color:0x2a2e34});
+for(const x of [-1.3,1.3]){const e=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(.5,.12,67)),trayMat);e.position.set(x,3.55,-29.5);scene.add(e)}
+
+/* ---------- LED dot-matrix signs ---------- */
+function sign(txt,w,h,pos,cols,big){const c=document.createElement('canvas');c.width=1024;c.height=Math.round(1024*h/w);const x=c.getContext('2d');
+ const draw=()=>{x.clearRect(0,0,c.width,c.height);x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';let fs=c.height*(big?.82:.6);
+  try{x.fontStretch='ultra-expanded'}catch(e){}x.font=`800 ${fs}px Archivo, Arial Black, sans-serif`;while(x.measureText(txt).width>c.width*.94&&fs>10){fs-=2;x.font=`800 ${fs}px Archivo, Arial Black, sans-serif`}
+  x.fillText(txt,c.width/2,c.height*.54);tex.needsUpdate=true};
+ const tex=new THREE.CanvasTexture(c);tex.minFilter=THREE.LinearFilter;draw();document.fonts&&document.fonts.ready.then(draw);
+ const rowsN=Math.round(cols*h/w);
+ const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.ShaderMaterial({uniforms:{uT:T,uPow:POW,uTex:{value:tex},uG:{value:new THREE.Vector2(cols,rowsN)},...FOG},
+  vertexShader:'varying vec2 vUv;varying vec3 vW;void main(){vUv=uv;vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}',
+  fragmentShader:`uniform float uT,uPow;uniform sampler2D uTex;uniform vec2 uG;${FOGF}${H21}varying vec2 vUv;varying vec3 vW;
+  void main(){vec2 cl=floor(vUv*uG),f=fract(vUv*uG)-.5;float on=texture2D(uTex,(cl+.5)/uG).r;float dot=smoothstep(.45,.25,length(f));
+   float pw=step(cl.x/uG.x,uPow*1.6-.2);float fl=.88+.12*step(.04,h21(vec2(floor(uT*14.),cl.y)));float sw=smoothstep(.06,0.,abs(fract(uT*.18)-vUv.x))*.6;
+   vec3 lit=vec3(1.,.96,.9)*(2.4+sw*2.)*fl;vec3 off=vec3(.018,.02,.024);
+   vec3 c=mix(off,lit,on*pw)*dot+vec3(.004)*(1.-dot);gl_FragColor=vec4(fogit(c,vW),1.);}`}));
+ m.position.set(...pos);scene.add(m);
+ const fr=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(w+.12,h+.12,.06)),new THREE.LineBasicMaterial({color:0x2f3338}));fr.position.set(...pos);scene.add(fr);return m}
+sign('PUGHALAN A',8.6,1.25,[0,3.55,5.12],200,true);
+sign('ALL SYSTEMS RUNNING',11,1.6,[0,2.6,-83.9],170,false);
+
+/* ---------- fiber cables with data pulses, rising into the shaft ---------- */
+const cabM=new THREE.ShaderMaterial({uniforms:{uT:T,uPow:POW,...FOG},
+ vertexShader:'attribute float aOff;varying vec2 vUv;varying vec3 vW;varying float vO;void main(){vUv=uv;vO=aOff;vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}',
+ fragmentShader:`uniform float uT,uPow;${FOGF}varying vec2 vUv;varying vec3 vW;varying float vO;
+ void main(){float p=fract(vUv.x*9.-uT*(.22+vO*.12)+vO*7.);float pl=smoothstep(0.,.015,p)*smoothstep(.06,.015,p);float p2=fract(vUv.x*23.-uT*.5+vO*3.);pl+=smoothstep(.02,0.,abs(p2-.5))*.25;
+  vec3 c=vec3(.02,.022,.026)+pl*mix(vec3(.5,.85,1.),vec3(1.,.35,.2),step(.8,vO))*3.5*uPow;gl_FragColor=vec4(fogit(c,vW),1.);}`});
+for(let i=0;i<10;i++){const x=(i-4.5)*.26,y=3.48+(i%3)*.06,o=Math.random();
+ const cv=new THREE.CatmullRomCurve3([new THREE.Vector3(x,y,4.6),new THREE.Vector3(x,y-.04,-20),new THREE.Vector3(x,y-.02,-45),new THREE.Vector3(x,y,-60),new THREE.Vector3(x*.5,y+.25,-65.5),new THREE.Vector3(x*.35,9,-67),new THREE.Vector3(x*.3,23,-67.3)]);
+ const g=new THREE.TubeGeometry(cv,500,.022,5,false);const n=g.attributes.position.count;g.setAttribute('aOff',new THREE.BufferAttribute(new Float32Array(n).fill(o),1));scene.add(new THREE.Mesh(g,cabM))}
+
+/* ---------- light shaft, pool, motes ---------- */
+const shaft=new THREE.Mesh(new THREE.CylinderGeometry(2.3,2.6,80,40,1,true),new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,uniforms:{uT:T,uA:{value:1}},
+ vertexShader:'varying vec3 vW,vN,vV;void main(){vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;vN=normalize(normalMatrix*normal);vec4 mv=viewMatrix*w;vV=normalize(-mv.xyz);gl_Position=projectionMatrix*mv;}',
+ fragmentShader:'uniform float uT,uA;varying vec3 vW,vN,vV;void main(){float f=pow(abs(dot(vN,vV)),2.5);float a=f*.22*smoothstep(0.,3.,vW.y)*smoothstep(46.,14.,vW.y)*uA;gl_FragColor=vec4(vec3(1.,.82,.62)*a,1.);}'}));
+shaft.position.set(0,40,-67);scene.add(shaft);
+const pc=document.createElement('canvas');pc.width=pc.height=128;{const c=pc.getContext('2d'),g=c.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.35,'rgba(255,255,255,.35)');g.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=g;c.fillRect(0,0,128,128)}
+const glowTex=new THREE.CanvasTexture(pc);
+const pool=new THREE.Mesh(new THREE.PlaneGeometry(9,9),new THREE.MeshBasicMaterial({map:glowTex,color:new THREE.Color(1.,.8,.6),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:.5}));
+pool.rotation.x=-Math.PI/2;pool.position.set(0,.02,-67);pool.renderOrder=3;scene.add(pool);
+const NMo=500,mp=new Float32Array(NMo*3);for(let i=0;i<NMo;i++){const a=Math.random()*6.28,r=Math.sqrt(Math.random())*2.2;mp[i*3]=Math.cos(a)*r;mp[i*3+1]=Math.random()*30;mp[i*3+2]=-67+Math.sin(a)*r}
+const mg=new THREE.BufferGeometry();mg.setAttribute('position',new THREE.BufferAttribute(mp,3));
+scene.add(new THREE.Points(mg,new THREE.PointsMaterial({color:new THREE.Color(1.,.85,.7),size:.05,transparent:true,opacity:.8,depthWrite:false,blending:THREE.AdditiveBlending,map:glowTex})));
+
+/* ---------- project blades + holograms ---------- */
+const bays=BAYZ.map((z,i)=>{const s=SIDE[i],g=new THREE.Group();g.position.set(s*2.25,0,z);scene.add(g);
+ const body=new THREE.Mesh(new THREE.BoxGeometry(1.1,.12,.56),new THREE.MeshBasicMaterial({color:0x15181c}));body.position.y=1.35;g.add(body);
+ const face=new THREE.Mesh(new THREE.BoxGeometry(.03,.12,.56),new THREE.MeshBasicMaterial({color:new THREE.Color(2.2,.5,.3)}));face.position.set(-s*.56,1.35,0);g.add(face);
+ const rk=new THREE.Mesh(new THREE.BoxGeometry(.58,2.44,1.1),new THREE.MeshBasicMaterial({color:0x0a0b0d}));rk.rotation.y=s<0?Math.PI/2:-Math.PI/2;rk.position.y=1.22;rk.scale.set(.999,1,.98);rk.position.x=s*.02;g.add(rk);
+ const slot=new THREE.Mesh(new THREE.PlaneGeometry(.56,.16),new THREE.MeshBasicMaterial({color:new THREE.Color(.9,.25,.15)}));slot.rotation.y=-s*Math.PI/2;slot.position.set(-s*.56,1.35,0);g.add(slot);
+ const hg=new THREE.BufferGeometry();hg.setAttribute('position',new THREE.BufferAttribute(window.HOLO[i],3));
+ const hm=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{uT:T,uA:{value:0}},
+  vertexShader:'uniform float uT,uA;varying float vA;void main(){vec3 p=position;float r=fract(sin(dot(p.xy,vec2(12.9,78.2)))*437.5);p+=normalize(p+.001)*(1.-uA)*(1.5+r*2.);vec4 mv=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;gl_PointSize=(1.2+r*1.6)*(5./-mv.z)*'+DPR.toFixed(2)+';vA=uA*(.5+.5*sin(uT*3.+r*30.));}',
+  fragmentShader:'varying float vA;void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;gl_FragColor=vec4(vec3(.55,.88,1.)*1.6,(1.-d*2.)*vA);}'});
+ const holo=new THREE.Points(hg,hm);holo.scale.setScalar(.3);holo.position.set(-s*1.25,2.05,0);g.add(holo);
+ const cone=new THREE.Mesh(new THREE.ConeGeometry(.55,.75,32,1,true),new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,uniforms:{uA:{value:0}},
+  vertexShader:'varying vec2 vU;void main(){vU=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform float uA;varying vec2 vU;void main(){gl_FragColor=vec4(vec3(.5,.85,1.)*vU.y*.35*uA,1.);}'}));
+ cone.rotation.x=Math.PI;cone.position.set(-s*1.25,1.75,0);g.add(cone);
+ return{z,s,body,face,slot,holo,hm,cone,a:0}});
+
+/* ---------- sky, sun, stars, clouds (visible above the roof) ---------- */
+const sky=new THREE.Mesh(new THREE.SphereGeometry(900,40,20),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,transparent:true,fog:false,uniforms:{uA:{value:0}},
+ vertexShader:'varying vec3 vD;void main(){vD=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+ fragmentShader:`uniform float uA;varying vec3 vD;void main(){vec3 d=normalize(vD);float h=d.y;vec3 sun=normalize(vec3(.42,.045,-1.));float s=max(dot(d,sun),0.);
+  vec3 c=mix(vec3(.5,.2,.1),vec3(.07,.07,.16),smoothstep(-.02,.2,h));c=mix(c,vec3(.006,.01,.035),smoothstep(.18,.7,h));c=mix(c,vec3(.02,.02,.035),smoothstep(0.,-.3,h));
+  c+=vec3(1.,.5,.22)*pow(s,14.)*.3*(1.-smoothstep(0.,.5,h))+vec3(1.,.75,.45)*pow(s,220.)*1.1+vec3(1.,.9,.75)*smoothstep(.99965,.9999,s)*5.;gl_FragColor=vec4(c,uA);}`}));
+sky.renderOrder=-2;scene.add(sky);
+const NS=1500,sp=new Float32Array(NS*3);for(let i=0;i<NS;i++){let d;do{const u=Math.random()*2-1,t=Math.random()*6.28,s=Math.sqrt(1-u*u);d=[s*Math.cos(t),u,s*Math.sin(t)]}while(d[1]<.15);sp.set([d[0]*800,d[1]*800,d[2]*800],i*3)}
+const stg=new THREE.BufferGeometry();stg.setAttribute('position',new THREE.BufferAttribute(sp,3));
+const stars=new THREE.Points(stg,new THREE.PointsMaterial({color:0xffffff,size:1.6,sizeAttenuation:false,transparent:true,opacity:0,depthWrite:false,fog:false}));scene.add(stars);
+const ccv=document.createElement('canvas');ccv.width=ccv.height=256;{const c=ccv.getContext('2d');for(let i=0;i<26;i++){const x=60+Math.random()*136,y=80+Math.random()*96,r=30+Math.random()*60,g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba(255,255,255,.55)');g.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=g;c.fillRect(0,0,256,256)}}
+const cloudTex=new THREE.CanvasTexture(ccv),clouds=new THREE.Group();scene.add(clouds);
+for(let i=0;i<(mob?150:280);i++){const warm=Math.random();const m=new THREE.SpriteMaterial({map:cloudTex,color:new THREE.Color().setRGB(.42+warm*.3,.3+warm*.14,.32+(1-warm)*.16),transparent:true,depthWrite:false,opacity:0,fog:true});
+ const s=new THREE.Sprite(m);const z=-40-Math.random()*360,x=(Math.random()-.5)*(220+(-z)*.8);s.position.set(x,21+Math.random()*7+(Math.abs(x)<8&&z>-90?-6:0),z);const k=14+Math.random()*34;s.scale.set(k*1.8,k*.7,1);s.userData.o=.55+Math.random()*.4;clouds.add(s)}
+
+/* ---------- post ---------- */
+const comp=new EffectComposer(ren);comp.addPass(new RenderPass(scene,cam));
+const bloom=new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),.9,.6,.55);comp.addPass(bloom);comp.addPass(new OutputPass());
+const fin=new ShaderPass({uniforms:{tDiffuse:{value:null},uT:{value:0},uV:{value:0}},vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+ fragmentShader:`uniform sampler2D tDiffuse;uniform float uT,uV;varying vec2 vUv;void main(){vec2 c=vUv-.5;float d=length(c);vec2 o=c*(.002+uV)*(.4+d*2.);
+ vec3 col=vec3(texture2D(tDiffuse,vUv+o).r,texture2D(tDiffuse,vUv).g,texture2D(tDiffuse,vUv-o).b);float n=fract(sin(dot(vUv*vec2(12.9898,78.233)+uT,vec2(1.)))*43758.5453);
+ col+=(n-.5)*.04;col*=1.-d*d*.85;col*=.97+.03*sin(vUv.y*900.);gl_FragColor=vec4(col,1.);}`});comp.addPass(fin);
+
+/* ---------- camera poses ---------- */
+function poses(){const a=innerWidth/innerHeight,m=innerWidth<900,tf=Math.tan(cam.fov*Math.PI/360),hd=Math.max(7.5,4.8/(tf*a));
+ const o={hero:{p:[0,1.95,5+hd],l:[0,3.0,4]},about1:{p:[m?0:.55,1.7,8],l:[m?0:-.5,1.9,-8]},about2:{p:[m?0:-.5,1.6,2],l:[m?0:.4,1.7,-12]},
+  bays:{p:[0,1.75,-1],l:[0,1.85,-22]},exp1:{p:[0,2.0,-50],l:[0,3.7,-62]},exp2:{p:[0,1.9,-57],l:[0,3.3,-71]},skills:{p:[0,1.75,-67],l:[0,2.4,-84]},
+  more:{p:[0,2.25,-48.5],l:[0,1.5,-63]},up1:{p:[0,13,-66.6],l:[0,40,-69.5]},up2:{p:[0,37,-60],l:[0,31.5,-170]}};
+ BAYZ.forEach((z,i)=>{const s=SIDE[i];o['bay'+i]=m?{p:[-s*.35,1.95,z+3.3],l:[s*1.25,1.7,z-.2]}:{p:[-s*.6,1.65,z+2.1],l:[s*1.5,1.62,z-.25]}});return o}
+let PO=poses();
+const cur={p:new THREE.Vector3(0,1.95,22),l:new THREE.Vector3(0,3,4)},tp=new THREE.Vector3(),tl=new THREE.Vector3();
+let st={a:'hero',b:'hero',t:0},px=0,py=0,mx=0,my=0,power=0,powOn=false,vel=0,lastZ=0;
+addEventListener('pointermove',e=>{px=e.clientX/innerWidth*2-1;py=e.clientY/innerHeight*2-1});
+addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();ren.setSize(innerWidth,innerHeight);comp.setSize(innerWidth,innerHeight);PO=poses()});
+const labels=['Entrance','About','About','Project bays'];
+window.GL={cam(s){st=s},power(){powOn=true}};
+window.GLpos={z:0,y:1.9,label:'Entrance'};
+let last=performance.now(),first=true;
+function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last)/1000);last=now;T.value=now/1000;fin.uniforms.uT.value=(now/1000)%10;
+ if(powOn&&power<1)power=Math.min(1,power+dt/3.2);POW.value=power;stripMat.opacity=stripMatR.opacity=Math.min(1,Math.max(0,power*1.6-.4));
+ const A=PO[st.a]||PO.hero,B=PO[st.b]||A,t=st.t;
+ tp.set(A.p[0]+(B.p[0]-A.p[0])*t,A.p[1]+(B.p[1]-A.p[1])*t,A.p[2]+(B.p[2]-A.p[2])*t);tl.set(A.l[0]+(B.l[0]-A.l[0])*t,A.l[1]+(B.l[1]-A.l[1])*t,A.l[2]+(B.l[2]-A.l[2])*t);
+ const k=1-Math.pow(.0009,dt);cur.p.lerp(tp,k);cur.l.lerp(tl,k*1.1);
+ mx+=(px-mx)*.04;my+=(py-my)*.04;const sway=Math.sin(now/1600)*.03;
+ cam.position.set(cur.p.x+mx*.18,cur.p.y-my*.1+sway,cur.p.z);cam.lookAt(cur.l.x+mx*.9,cur.l.y-my*.5,cur.l.z);
+ vel+=(Math.abs(cur.p.z-lastZ)/Math.max(dt,.001)-vel)*.1;lastZ=cur.p.z;fin.uniforms.uV.value=Math.min(vel*.0008,.01);
+ const y=cam.position.y,out=Math.min(1,Math.max(0,(y-4.6)/7));
+ FOG.uFogD.value=.042+(.0016-.042)*out;scene.fog.density=FOG.uFogD.value;scene.fog.color.copy(FOGIN).lerp(FOGOUT,out);
+ sky.material.uniforms.uA.value=out;stars.material.opacity=out*.8;sky.position.copy(cam.position);stars.position.copy(cam.position);
+ const co=Math.min(1,Math.max(0,(y-6)/8));clouds.children.forEach(c=>c.material.opacity=c.userData.o*co);
+ shaft.material.uniforms.uA.value=1-out*.75;bloom.threshold=.55+out*.25;bloom.strength=.9-out*.4;
+ let lab='Entrance',best=99;
+ for(const b of bays){const d=Math.abs(cam.position.z-2-b.z),a=Math.max(0,1-Math.max(0,d-.6)/3.4)*(y<4?1:0);b.a+=(a-b.a)*.06;
+  const sl=b.a*.75;b.body.position.x=-b.s*sl;b.face.position.x=-b.s*(.56+sl);b.hm.uniforms.uA.value=b.a;b.cone.material.uniforms.uA.value=b.a;
+  b.holo.rotation.y+=dt*.5;b.holo.position.y=2.05+Math.sin(now/700)*.04;if(d<best){best=d;if(d<4)lab='Bay '+String(bays.indexOf(b)+1).padStart(2,'0')}}
+ const z=cam.position.z;if(lab==='Entrance'){lab=y>4.5?'Uplink':z>4?'Entrance':z>-4?'About':z>-49?'Aisle':z>-62?'Cable run':'Inventory'}
+ window.GLpos={z,y,label:lab};
+ comp.render();if(first){first=false;UI.glReady()}}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
