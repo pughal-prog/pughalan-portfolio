@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pughalan A · Resume</title>
+<meta name="claude:search" content="A one-page printable resume for a Cloud and DevOps engineer, with summary, experience, projects, hackathons, skills and education, and a button to save it as a PDF.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111214;--dim:#5b5f66;--line:#e3e4e6;--acc:#e5482b}
+*{box-sizing:border-box}
+html{background:#ececea}
+body{margin:0;font:13.5px/1.5 Archivo,system-ui,sans-serif;color:var(--ink)}
+.bar{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 20px;background:#050607;color:#f1f0ea;font:500 12px 'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.05em;z-index:2}
+.bar a{color:#f1f0ea;text-decoration:none}
+.bar button{font:inherit;color:#120604;background:#ff5b3a;border:0;padding:10px 16px;cursor:pointer;min-height:40px}
+.page{width:min(210mm,100%);margin:24px auto;background:#fff;padding:16mm 16mm 14mm;box-shadow:0 20px 60px -30px rgba(0,0,0,.35)}
+header{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;padding-bottom:14px;border-bottom:2px solid var(--ink)}
+.ph{width:78px;height:96px;object-fit:cover;border-radius:3px;background:#ddd}
+.ph[hidden]{display:none}
+header:has(.ph[hidden]){grid-template-columns:1fr}
+h1{margin:0;font-size:30px;line-height:1;font-stretch:125%;font-weight:800;letter-spacing:-.01em}
+.role{margin:6px 0 8px;font-weight:600;color:var(--acc);font-size:14px}
+.ct{display:flex;flex-wrap:wrap;gap:4px 14px;color:var(--dim);font-size:12.5px}.ct a{color:inherit}
+h2{font:600 11px 'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.1em;color:var(--acc);margin:16px 0 6px}
+p{margin:0 0 6px}
+.it{margin-bottom:9px;break-inside:avoid}
+.it .t{display:flex;justify-content:space-between;gap:12px;font-weight:700}
+.it .t span{font-weight:400;color:var(--dim);white-space:nowrap}
+.it .o{color:var(--dim);font-size:12.5px}
+ul{margin:3px 0 0;padding-left:16px}li{margin-bottom:2px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}
+.sk{display:grid;grid-template-columns:118px 1fr;gap:3px 10px;font-size:12.5px}.sk b{font-weight:600}
+@media(max-width:640px){.page{padding:22px 18px;margin:0}.cols{grid-template-columns:1fr}.sk{grid-template-columns:1fr}header{grid-template-columns:1fr}}
+@media print{html{background:#fff}.bar{display:none}.page{margin:0;box-shadow:none;width:auto;padding:0}@page{size:A4;margin:12mm}}
+</style>
+</head>
+<body>
+<div class="bar"><a href="./">← Back to portfolio</a><button onclick="window.print()">Save as PDF</button></div>
+<main class="page">
+<header>
+  <img class="ph" src="photo.jpg" alt="Pughalan A" onerror="this.hidden=true">
+  <div>
+    <h1>PUGHALAN A</h1>
+    <p class="role">Cloud &amp; DevOps Engineer · AI / ML</p>
+    <div class="ct"><span>Namakkal, Tamil Nadu</span><a href="mailto:pughalanarulmani@gmail.com">pughalanarulmani@gmail.com</a><span>+91 99442 42290</span><a href="https://github.com/pughal-prog">github.com/pughal-prog</a><a href="https://www.linkedin.com/in/pughalan-a-5a14962b8/">LinkedIn</a><a href="https://pughalan-portfolio.vercel.app">pughalan-portfolio.vercel.app</a></div>
+  </div>
+</header>
+
+<h2>Summary</h2>
+<p>Cloud and DevOps engineer stepping into AI/ML, with a solid foundation in Python, Pandas, NumPy, Scikit-learn and TensorFlow/PyTorch, plus prompt engineering and RAG. I know how to ship what I build: containers with Docker and Kubernetes, CI/CD with Jenkins and GitHub Actions, and deployments on AWS and Google Cloud. Comfortable owning a project from REST API to production.</p>
+
+<h2>Experience</h2>
+<div class="it"><div class="t">Cloud Developer Intern <span>Apr 2026 to present</span></div><div class="o">Zophrix Private Ltd, Chennai</div>
+<ul><li>Built and contributed to real-world applications that improved system efficiency</li><li>Applied data structures and algorithms to problem-solving</li><li>Worked on scalable development; improved debugging efficiency and reduced errors</li></ul></div>
+<div class="it"><div class="t">Frontend Developer Intern <span>Jun to Aug 2025</span></div><div class="o">NSIC Ekkatuthangal, Chennai</div>
+<ul><li>Cleaned and analysed healthcare data and built visualisations for monthly team reports</li><li>Identified patient-feedback trends that led to a 15% improvement in user satisfaction</li><li>Documented the analysis process for reproducibility</li></ul></div>
+<div class="it"><div class="t">Junior Web Developer Intern <span>Jan to Feb 2025</span></div><div class="o">Ziga InfoTech, Chennai</div>
+<ul><li>Built responsive pages in HTML, CSS and JavaScript, improving UI consistency and load speed</li><li>Implemented frontend features, UI improvements and bug fixes with senior developers</li><li>Integrated APIs to connect frontend modules with backend services</li></ul></div>
+
+<h2>Selected projects</h2>
+<div class="cols">
+<div class="it"><div class="t">InfraBisect</div><div class="o">Go · Kubernetes · Helm · GitHub Actions</div><p>git bisect for production infrastructure: replays Terraform, Helm, manifest and flag changes in a throwaway environment to find the change that broke it.</p></div>
+<div class="it"><div class="t">DevOpsForge</div><div class="o">AWS EKS · Terraform · Helm · Argo CD · Prometheus</div><p>Internal developer platform: CI/CD, Terraform provisioning, environment Helm charts, GitOps and a DevSecOps desk.</p></div>
+<div class="it"><div class="t">CloudSentinel AI</div><div class="o">Python · AWS · Scikit-learn · NetworkX</div><p>Predicts EC2 failure risk from live metrics, with an approval-gated decision engine and IAM attack-path analysis.</p></div>
+<div class="it"><div class="t">CrowdSafe AI (final-year project)</div><div class="o">PyTorch · CSRNet · LSTM · FastAPI</div><p>Stampede early warning from CCTV: density estimation, crowd-level forecast, Grad-CAM explanations and SMS alerts.</p></div>
+<div class="it"><div class="t">AI Chatbot Platform</div><div class="o">AWS Lex · Node.js · Jenkins · Terraform · EKS</div><p>Chatbot shipped through a full pipeline with SonarQube and Trivy, Terraform-provisioned EKS and CloudWatch.</p></div>
+<div class="it"><div class="t">Inventory Management</div><div class="o">Oracle APEX · PL/SQL</div><p>Inventory, supplier and order modules with procedures, triggers, interactive reports and dashboards.</p></div>
+</div>
+
+<h2>Hackathons</h2>
+<div class="it"><div class="t">Smart India Hackathon 2025 · Radar Image Colorization <span>Grand Finale finalist</span></div><p>Image processing that turns grayscale radar output into readable colour for rain intensity and storm tracking.</p></div>
+<div class="it"><div class="t">Smart India Hackathon 2024 · Smart Yoga Mat</div><p>Eco-friendly yoga mat prototype using jute and cotton; product design, research and material selection.</p></div>
+
+<h2>Skills</h2>
+<div class="sk">
+<b>Cloud</b><span>AWS (EC2, S3, IAM, VPC, EKS, Lex), Google Cloud, Cloudflare Workers, Vercel, Netlify</span>
+<b>DevOps</b><span>Docker, Kubernetes, Helm, Terraform, Jenkins, GitHub Actions, Argo CD, Linux, Git</span>
+<b>AI / ML</b><span>Python, Pandas, NumPy, Scikit-learn, TensorFlow, PyTorch, prompt engineering, RAG</span>
+<b>Backend</b><span>Node.js, Express.js, FastAPI, Flask, Go, REST APIs, authentication</span>
+<b>Frontend</b><span>React.js, JavaScript (ES6+), HTML5, CSS3, responsive design</span>
+<b>Data</b><span>SQL, PostgreSQL, MySQL, Oracle DB, PL/SQL, Oracle APEX</span>
+</div>
+
+<h2>Education</h2>
+<div class="it"><div class="t">B.E. Computer Science and Engineering <span>2023 to 2027</span></div><div class="o">Dhaanish Ahmed College of Engineering · CGPA 8.50</div><p>Data Structures, Web Development, Databases, Cloud Computing</p></div>
+</main>
+</body>
+</html>
