@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pughalan A · Cloud &amp; DevOps Engineer</title>
-<meta name="claude:search" content="A cinematic 3D portfolio where visitors walk through a glowing data center: an LED sign shows the owner's name, server racks blink, each project slides out of a rack as a hologram, fiber cables pulse overhead, and the camera finally rises through a light shaft above the clouds into a sunrise for the contact section. Scroll-driven WebGL fly-through with a camera-viewfinder interface, chapter rail and live position readouts.">
+<meta name="claude:search" content="A cinematic 3D portfolio where visitors walk through a glowing data center: an LED name sign and a swinging access badge at the entrance, blinking racks, projects that slide out as holograms, pulsing fiber, live GitHub stats, and a rise above the clouds for a contact form. Includes a recruiter quick-view, a Ctrl K command menu, a hidden terminal, optional ambient sound and a printable resume.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -82,7 +82,7 @@ body.nogl{background:radial-gradient(ellipse 90% 70% at 50% 0%,#1b2638,#050607 7
 .logo b{font-stretch:125%;font-weight:800;font-size:15px;letter-spacing:.02em}
 .logo i{width:9px;height:9px;background:var(--acc);box-shadow:0 0 12px var(--acc)}
 .nv{display:flex;gap:26px}.nv a{color:var(--dim);transition:color .3s}.nv a:hover,.nv a.on{color:var(--ink)}
-.top .btn{min-height:40px}
+.top .btn{min-height:40px}.ta{display:flex;gap:8px}
 .rail{position:fixed;right:30px;top:50%;transform:translateY(-50%);z-index:45;display:grid;gap:16px;justify-items:end}
 .rail a{display:flex;align-items:center;gap:12px;color:var(--faint);transition:color .3s}
 .rail a span{opacity:0;transform:translateX(6px);transition:all .3s}
@@ -91,24 +91,29 @@ body.nogl{background:radial-gradient(ellipse 90% 70% at 50% 0%,#1b2638,#050607 7
 .rail a:hover{color:var(--ink)}
 .ro{position:fixed;left:36px;bottom:28px;z-index:45;display:flex;gap:22px;color:var(--dim)}
 .ro b{color:var(--ink);font-weight:500}
-.tip{position:fixed;right:36px;bottom:28px;z-index:45;color:var(--dim)}
-@media(max-width:900px){.nv,.rail,.tip{display:none}.top{left:22px;right:22px;top:22px}.ro{left:22px;bottom:22px;gap:14px}.vf{inset:10px}.rec{display:none}}
+.tip{position:fixed;right:36px;bottom:24px;z-index:45;color:var(--dim);display:flex;align-items:center;gap:8px}
+.tb{min-height:34px;padding:0 12px;border:1px solid var(--line);background:rgba(6,8,10,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--ink);font:500 11.5px var(--mono);letter-spacing:.05em;text-transform:uppercase;transition:border-color .3s}
+.tb:hover,.tb[aria-pressed=true]{border-color:var(--acc)}.tb kbd{font:inherit;color:var(--acc);margin-right:4px}
+.tip .rec{position:static;transform:none;margin-left:6px}
+@media(max-width:900px){.tip{right:18px;bottom:16px}}
+@media(max-width:900px){.nv,.rail,.rs,#sndBtn,.tip .rec{display:none}.ro span:nth-child(3){display:none}.top .btn{padding:0 12px}.top{left:22px;right:22px;top:22px}.ro{left:22px;bottom:22px;gap:14px}.vf{inset:10px}.rec{display:none}}
 </style>
 <header class="top">
   <a href="#hero" class="logo" data-go="#hero"><i></i><b>PUGHALAN A</b></a>
   <nav class="nv m" aria-label="Main"><a href="#about" data-go="#about">About</a><a href="#work" data-go="#work">Projects</a><a href="#exp" data-go="#exp">Experience</a><a href="#skills" data-go="#skills">Skills</a></nav>
-  <a class="btn hot" href="#contact" data-go="#contact" data-cur="Hire">Hire me</a>
+  <div class="ta"><a class="btn rs" href="resume.html" target="_blank" rel="noopener" data-cur="Resume">Resume ↓</a><button class="btn" id="qvBtn" data-cur="Profile">Quick view</button><a class="btn hot" href="#contact" data-go="#contact" data-cur="Hire">Hire me</a></div>
 </header>
 <nav class="rail m" aria-label="Chapters" id="rail">
   <a href="#hero" data-go="#hero" data-ch="hero"><span>Entrance</span><i></i></a>
   <a href="#about" data-go="#about" data-ch="about"><span>About</span><i></i></a>
   <a href="#work" data-go="#work" data-ch="work"><span>Project bays</span><i></i></a>
   <a href="#exp" data-go="#exp" data-ch="exp"><span>Cable run</span><i></i></a>
+  <a href="#stats" data-go="#stats" data-ch="stats"><span>Telemetry</span><i></i></a>
   <a href="#skills" data-go="#skills" data-ch="skills"><span>Inventory</span><i></i></a>
   <a href="#contact" data-go="#contact" data-ch="contact"><span>Uplink</span><i></i></a>
 </nav>
 <div class="ro m" aria-hidden="true"><span>Z <b id="rz">+00.0</b> m</span><span>Alt <b id="ry">01.9</b> m</span><span id="rb">Entrance</span></div>
-<div class="tip m" aria-hidden="true"><span class="rec">Live</span></div>
+<div class="tip m"><button class="tb" id="sndBtn" aria-pressed="false" data-cur="Sound">Sound off</button><button class="tb" id="kBtn" data-cur="Menu"><kbd>Ctrl K</kbd> Menu</button><span class="rec">Live</span></div>
 
 <main>
 <style>
@@ -138,7 +143,7 @@ body.nogl{background:radial-gradient(ellipse 90% 70% at 50% 0%,#1b2638,#050607 7
 @media(max-width:900px){.hb{left:22px;right:22px;bottom:64px;flex-direction:column;align-items:flex-start}.down{display:none}.now{left:22px;top:72px}}
 </style>
 <section id="hero" data-cam="hero" data-ch="hero">
-  <div class="now m ho">Currently · Cloud Developer Intern at Zophrix</div>
+  <div class="now m ho">Currently · Cloud Developer Intern at Zophrix<br><span style="color:var(--acc)">Tap the access badge for a 30-second profile</span></div>
   <div class="hb">
     <div>
       <h1 class="sr">Pughalan A</h1>
@@ -237,6 +242,32 @@ a.ac:hover{border-color:var(--acc);background:rgba(255,91,58,.06)}.ac b{font-str
 .rk li:nth-child(3n) i{animation-delay:.7s}.rk li:nth-child(4n) i{animation-delay:1.3s}
 @keyframes lb{90%{opacity:.25}}
 </style>
+<style>
+.tel{width:min(1100px,100%)}.tel h2{font-size:clamp(40px,5.6vw,90px);line-height:.92;margin:0 0 12px}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:28px 0 10px;text-align:left}
+.kp div,.tcd{background:rgba(6,8,10,.7);border:1px solid var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.kp div{padding:16px 18px}.kp b{display:block;font-size:clamp(28px,2.8vw,42px);line-height:1;font-stretch:125%;font-weight:800;margin-bottom:6px}.kp span{font:11.5px var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--dim)}
+.tgr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;text-align:left}
+.tcd{padding:18px 20px}.tcd h3{margin:0 0 14px;color:var(--acc);font-weight:500}
+.lr{display:grid;grid-template-columns:110px 1fr 34px;align-items:center;gap:10px;margin-bottom:9px;font-size:14px}
+.lr i{display:block;height:8px;background:linear-gradient(90deg,var(--acc),#ff9a7a);box-shadow:0 0 10px rgba(255,91,58,.5);width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.lr em{font:12px var(--mono);font-style:normal;color:var(--dim);text-align:right}
+.pu{list-style:none;margin:0;padding:0;display:grid;gap:2px}.pu li a{display:grid;grid-template-columns:1fr auto;gap:10px;padding:8px 0;border-bottom:1px solid rgba(241,240,234,.06);font-size:14px}
+.pu li a:hover b{color:var(--acc)}.pu b{font-weight:600}.pu span{font:12px var(--mono);color:var(--dim);white-space:nowrap}
+.tnote{font:12px var(--mono);color:var(--dim);margin-top:12px}
+@media(max-width:800px){.tgr{grid-template-columns:1fr}.lr{grid-template-columns:90px 1fr 30px}}
+</style>
+<section id="stats" data-ch="stats">
+  <div class="blk C" data-cam="telemetry"><div class="tel rv">
+    <div class="lb m" style="justify-content:center"><span data-dec>Telemetry</span></div>
+    <h2 class="x">Live from GitHub.</h2>
+    <p class="p">Pulled from github.com/pughal-prog each time this page loads.</p>
+    <div class="kp" id="tKpi"><div><b>…</b><span>Loading</span></div></div>
+    <div class="tgr"><div class="tcd"><h3 class="m">Languages by repo</h3><div id="tLang"></div></div><div class="tcd"><h3 class="m">Latest pushes</h3><ul class="pu" id="tPush"></ul></div></div>
+    <p class="tnote" id="tNote"></p>
+  </div></div>
+</section>
+
 <section id="skills" data-ch="skills">
   <div class="blk C" data-cam="skills"><div class="inv rv"><div class="lb m" style="justify-content:center"><span data-dec>Inventory</span></div><h2 class="x">Rack inventory.</h2><p class="p">What's installed, rack by rack.</p><div class="racks" id="racks"></div></div></div>
 </section>
@@ -247,6 +278,11 @@ a.ac:hover{border-color:var(--acc);background:rgba(255,91,58,.06)}.ac b{font-str
 .mail{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:14px;font-size:clamp(20px,3vw,40px);font-stretch:110%;font-weight:600;border-bottom:1px solid rgba(241,240,234,.4);padding-bottom:6px;margin:10px 0 28px;overflow-wrap:anywhere;text-align:left}
 .mail small{font:12px var(--mono);color:var(--acc);text-transform:uppercase;letter-spacing:.06em}
 .cl{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.cf{display:grid;gap:12px;text-align:left;margin:0 0 26px}.cfr{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cf label{display:grid;gap:6px}.cf input,.cf textarea{width:100%;background:rgba(0,0,0,.35);border:1px solid var(--line);color:var(--ink);font:16px var(--f);padding:12px 14px;outline:0;resize:vertical;transition:border-color .3s}
+.cf input:focus,.cf textarea:focus{border-color:var(--acc)}.cf .hp{position:absolute;left:-9999px;width:1px;height:1px}
+.cfa{display:flex;flex-wrap:wrap;align-items:center;gap:14px}#cfS{color:var(--dim)}#cfS.ok{color:var(--ice)}#cfS.er{color:var(--acc)}
+@media(max-width:700px){.cfr{grid-template-columns:1fr}}
 .ft2{position:relative;z-index:2;display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;padding:0 96px 40px;color:rgba(241,240,234,.7)}
 .up h2{font-size:clamp(34px,5.8vw,104px);line-height:.9;margin:0;text-shadow:0 2px 30px rgba(0,0,0,.35)}
 @media(max-width:900px){.ft2{padding:0 22px 34px}}
@@ -259,6 +295,12 @@ a.ac:hover{border-color:var(--acc);background:rgba(255,91,58,.06)}.ac b{font-str
       <h2 class="x">Ready to deploy.</h2>
       <p class="p" style="max-width:56ch;margin:0 auto 10px">I graduate in 2027 and I'm looking for Cloud, DevOps and ML platform roles. If your team ships to production, I'd like to help it ship faster.</p>
       <button class="mail" id="mail" data-cur="Copy"><span>pughalanarulmani@gmail.com</span><small id="mailS">Copy</small></button>
+      <form class="cf" id="cf" novalidate>
+        <div class="cfr"><label><span class="m dim">Your name</span><input name="name" required autocomplete="name" maxlength="80"></label><label><span class="m dim">Your email</span><input name="email" type="email" required autocomplete="email" maxlength="120"></label></div>
+        <label><span class="m dim">Message</span><textarea name="message" rows="4" required maxlength="3000" placeholder="Role, team, or what you'd like to build together"></textarea></label>
+        <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="cfa"><button class="btn hot" type="submit" id="cfB" data-cur="Send">Send message</button><span class="m" id="cfS" aria-live="polite"></span></div>
+      </form>
       <div class="cl">
         <a class="btn hot" href="mailto:pughalanarulmani@gmail.com">Email me ↗</a>
         <a class="btn" href="https://www.linkedin.com/in/pughalan-a-5a14962b8/" target="_blank" rel="noopener">LinkedIn ↗</a>
@@ -270,6 +312,54 @@ a.ac:hover{border-color:var(--acc);background:rgba(255,91,58,.06)}.ac b{font-str
   <div class="ft2 m"><span>© 2026 Pughalan A</span><span id="clock">IST</span><span>Procedural 3D · Three.js</span><a href="#hero" data-go="#hero">Back to entrance ↑</a></div>
 </section>
 </main>
+
+<style>
+.ov{position:fixed;inset:0;z-index:85;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(3,4,6,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.ov.open{display:flex;animation:ovi .35s ease-out}@keyframes ovi{from{opacity:0}}
+.ovc{position:relative;width:min(980px,100%);max-height:calc(100vh - 40px);overflow-y:auto;padding:30px 32px;background:rgba(8,10,13,.96);border:1px solid var(--line)}
+.ovc::before,.ovc::after{content:"";position:absolute;width:14px;height:14px;border:1px solid var(--acc)}.ovc::before{top:-1px;left:-1px;border-right:0;border-bottom:0}.ovc::after{bottom:-1px;right:-1px;border-left:0;border-top:0}
+.xcl{position:absolute;top:16px;right:16px;min-height:36px;padding:0 12px;border:1px solid var(--line);font:500 11.5px var(--mono);text-transform:uppercase}.xcl:hover{border-color:var(--acc)}
+.qvh{display:grid;grid-template-columns:150px 1fr;gap:26px;align-items:center;margin-bottom:26px;padding-right:80px}
+.qvp{position:relative;width:150px;aspect-ratio:4/5;background:linear-gradient(#2a2f38,#14171c);border:1px solid rgba(191,233,255,.4);display:grid;place-items:center;overflow:hidden}
+.qvp b{font-stretch:125%;font-weight:800;font-size:44px;color:var(--ice)}.qvp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.qvh h2{font-size:clamp(34px,4vw,56px);line-height:.95;margin:6px 0 8px}.qvh p{margin:0 0 6px;color:#c6c7c9}
+.qvg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:22px}
+.qvg>div{padding:16px 18px;border:1px solid var(--line);background:rgba(255,255,255,.02)}
+.qvg h3{margin:0 0 10px;color:var(--acc);font-weight:500}.qvg ul{margin:0;padding-left:18px;display:grid;gap:5px;color:#d4d5d7;font-size:15px}.qvg a{text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(241,240,234,.3)}
+@media(max-width:700px){.qvh{grid-template-columns:1fr;padding-right:0}.qvp{width:120px}.qvg{grid-template-columns:1fr}.ovc{padding:24px 20px}}
+.pc{width:min(620px,100%);background:rgba(8,10,13,.97);border:1px solid var(--line);box-shadow:0 30px 100px -30px rgba(255,91,58,.35)}
+#palI{width:100%;background:none;border:0;border-bottom:1px solid var(--line);color:var(--ink);font:18px var(--f);padding:18px 20px;outline:0}
+#palL{list-style:none;margin:0;padding:6px;max-height:min(420px,60vh);overflow-y:auto}
+#palL li{display:flex;justify-content:space-between;gap:12px;padding:11px 14px;cursor:pointer;font-size:15px}
+#palL li span{font:11.5px var(--mono);text-transform:uppercase;color:var(--dim);white-space:nowrap}
+#palL li[aria-selected=true]{background:rgba(255,91,58,.12);box-shadow:inset 2px 0 var(--acc)}
+.pf2{padding:10px 18px;border-top:1px solid var(--line)}
+.tw2{width:min(820px,100%);border:1px solid var(--line);background:rgba(6,7,9,.97);box-shadow:0 40px 120px -40px rgba(191,233,255,.35)}
+.tbar2{display:flex;align-items:center;gap:7px;padding:10px 14px;border-bottom:1px solid var(--line);color:var(--dim)}.tbar2 i{width:11px;height:11px;border-radius:50%;background:var(--faint)}.tbar2 span{margin-left:8px;flex:1}
+.tbar2 button{font:500 11.5px var(--mono);color:var(--dim)}
+#tout{height:min(440px,60vh);overflow-y:auto;padding:14px 16px 6px;font:13.5px/1.7 var(--mono);color:#c8ccd3;user-select:text}
+#tout .tl{white-space:pre-wrap;margin-bottom:2px}#tout .u{color:var(--ink)}#tout .u b{color:var(--acc);font-weight:400}#tout .er{color:#ff8f7a}#tout .tac{color:var(--ice)}#tout a{color:var(--ice);text-decoration:underline}
+#tout .gr{display:grid;grid-template-columns:140px 1fr}
+#tform{display:flex;align-items:center;gap:10px;padding:8px 16px 14px;font:13.5px var(--mono)}#tform label{color:var(--acc);white-space:nowrap}
+#tin{flex:1;background:none;border:0;outline:0;color:var(--ink);font:16px var(--mono);caret-color:var(--acc)}
+#toast{position:fixed;left:50%;bottom:70px;transform:translate(-50%,20px);z-index:90;padding:10px 16px;background:rgba(8,10,13,.95);border:1px solid var(--acc);font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.05em;opacity:0;pointer-events:none;transition:all .35s}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+<div class="ov" id="qv" role="dialog" aria-modal="true" aria-labelledby="qvT"><div class="ovc" data-lenis-prevent>
+  <button class="xcl" data-close>Close ✕</button>
+  <div class="qvh"><div class="qvp"><b>PA</b><img src="photo.jpg" alt="Pughalan A" onerror="this.remove()"></div>
+   <div><div class="lb m" style="margin-bottom:6px"><span>Quick view · 30-second profile</span></div><h2 class="x" id="qvT">Pughalan A</h2><p>Cloud &amp; DevOps engineer stepping into AI/ML · Namakkal, India</p><p class="m" style="color:var(--acc)">● Open to Cloud, DevOps and ML platform roles · Graduating 2027</p></div></div>
+  <div class="qvg">
+   <div><h3 class="m">Highlights</h3><ul><li>Smart India Hackathon 2025 Grand Finale finalist</li><li>Three internships, now Cloud Developer Intern at Zophrix</li><li>Builds and ships: Docker, Kubernetes, Terraform, Jenkins, GitHub Actions on AWS</li><li>B.E. Computer Science, CGPA 8.50</li></ul></div>
+   <div><h3 class="m">Top projects</h3><ul id="qvP"></ul></div>
+   <div><h3 class="m">Core stack</h3><div class="chips" id="qvS"></div></div>
+   <div><h3 class="m">Experience</h3><ul id="qvE"></ul></div>
+  </div>
+  <div class="cl" style="justify-content:flex-start"><a class="btn hot" href="resume.html" target="_blank" rel="noopener">Resume ↓</a><a class="btn" href="mailto:pughalanarulmani@gmail.com">Email</a><button class="btn" id="qvCopy">Copy email</button><a class="btn" href="https://www.linkedin.com/in/pughalan-a-5a14962b8/" target="_blank" rel="noopener">LinkedIn ↗</a><a class="btn" href="https://github.com/pughal-prog" target="_blank" rel="noopener">GitHub ↗</a></div>
+</div></div>
+<div class="ov" id="pal" role="dialog" aria-modal="true" aria-label="Command menu"><div class="pc"><input id="palI" placeholder="Jump to a section or run a command…" aria-label="Search commands" autocomplete="off" spellcheck="false"><ul id="palL" role="listbox" data-lenis-prevent></ul><div class="pf2 m dim">↑ ↓ move · Enter run · Esc close · press / or Ctrl K anytime</div></div></div>
+<div class="ov" id="trm" role="dialog" aria-modal="true" aria-label="Terminal"><div class="tw2"><div class="tbar2 m"><i></i><i></i><i></i><span>pughalan@datahall: ~</span><button data-close>Close ✕</button></div><div id="tout" data-lenis-prevent></div><form id="tform" autocomplete="off"><label for="tin">pughalan@datahall:~$</label><input id="tin" spellcheck="false" autocapitalize="off" enterkeyhint="send"></form></div></div>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
@@ -430,6 +520,134 @@ if(FINE){const cu=$('#cur'),cl=$('#curl');let x=-99,y=-99,cx=x,cy=y;addEventList
  document.addEventListener('mouseover',e=>{const t=e.target.closest('a,button,[data-cur]');cu.classList.toggle('on',!!t);cl.textContent=t?(t.dataset.cur||'Open'):''})}
 $('#mail').onclick=()=>{const s=$('#mailS');try{navigator.clipboard.writeText('pughalanarulmani@gmail.com').then(()=>{s.textContent='Copied ✓';setTimeout(()=>s.textContent='Copy',1800)},()=>s.textContent='Select to copy')}catch(e){s.textContent='Select to copy'}};
 const fmt=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit'});const ck=()=>$('#clock').textContent='Namakkal '+fmt.format(new Date())+' IST';ck();setInterval(ck,30000);
+
+/* ============ toast ============ */
+const toastEl=$('#toast');let tT;function toast(m){toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>toastEl.classList.remove('on'),2200)}
+const MAIL='pughalanarulmani@gmail.com',LI='https://www.linkedin.com/in/pughalan-a-5a14962b8/';
+function copyMail(){try{navigator.clipboard.writeText(MAIL).then(()=>toast('Email copied'),()=>toast(MAIL))}catch(e){toast(MAIL)}}
+function openLink(u){const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}
+
+/* ============ sound (Web Audio, off by default) ============ */
+const SFX=(()=>{let ctx,mst,on=false;
+ function init(){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;ctx=new AC();mst=ctx.createGain();mst.gain.value=0;mst.connect(ctx.destination);
+  [[55,'triangle',.05],[110.4,'sine',.025],[165.3,'sine',.01]].forEach(([f,t,v])=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type=t;o.frequency.value=f;g.gain.value=v;o.connect(g).connect(mst);o.start()});
+  const b=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+  const n=ctx.createBufferSource();n.buffer=b;n.loop=true;const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=380;const ng=ctx.createGain();ng.gain.value=.06;n.connect(lp).connect(ng).connect(mst);n.start();return true}
+ return{get on(){return on},
+  set(v){if(v&&!ctx&&!init())return false;on=v;if(ctx){ctx.resume();mst.gain.setTargetAtTime(on?.55:0,ctx.currentTime,.35)}return on},
+  blip(f=760,d=.14,v=.08){if(!on||!ctx)return;const t=ctx.currentTime,o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*1.5,t+d);
+   g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(mst);o.start(t);o.stop(t+d+.03)},
+  whoosh(){if(!on||!ctx)return;const t=ctx.currentTime,b=ctx.createBuffer(1,ctx.sampleRate*.5,ctx.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length);
+   const s=ctx.createBufferSource();s.buffer=b;const f=ctx.createBiquadFilter();f.type='bandpass';f.Q.value=1.2;f.frequency.setValueAtTime(400,t);f.frequency.exponentialRampToValueAtTime(1800,t+.45);const g=ctx.createGain();g.gain.value=.12;s.connect(f).connect(g).connect(mst);s.start(t)}}})();
+window.SFX=SFX;
+window.UI.toast=m=>toast(m);
+window.UI.badgeHover=h=>{const cu=$('#cur');if(!cu)return;cu.classList.toggle('on',h);$('#curl').textContent=h?'Profile':'';document.body.style.cursor=h&&!FINE?'pointer':''};
+const sndBtn=$('#sndBtn');
+function setSound(v){const r=SFX.set(v);sndBtn.textContent=r?'Sound on':'Sound off';sndBtn.setAttribute('aria-pressed',String(!!r));try{localStorage.setItem('snd',r?'1':'0')}catch(e){};if(r)SFX.blip(520,.2);return r}
+sndBtn.onclick=()=>{setSound(!SFX.on);toast(SFX.on?'Sound on · press M to mute':'Sound off')};
+try{if(localStorage.getItem('snd')==='1'){const once=()=>{setSound(true);removeEventListener('pointerdown',once)};addEventListener('pointerdown',once)}}catch(e){}
+
+/* ============ overlays ============ */
+let openOv=null;
+function showOv(id){if(openOv)hideOv();const o=$('#'+id);o.classList.add('open');openOv=o;lenis&&lenis.stop();SFX.blip(640,.12)}
+function hideOv(){if(!openOv)return;openOv.classList.remove('open');openOv=null;lenis&&lenis.start();const a=document.activeElement;a&&a.blur&&a.blur()}
+$$('.ov').forEach(o=>o.addEventListener('click',e=>{if(e.target===o||e.target.closest('[data-close]'))hideOv()}));
+
+/* quick view */
+$('#qvP').innerHTML=P.slice(0,5).map(p=>`<li><a href="${GH+(p.repo||'')}" target="_blank" rel="noopener">${esc(p.name)}</a>: ${esc(p.head)}</li>`).join('');
+$('#qvS').innerHTML=['AWS','Kubernetes','Docker','Terraform','Helm','Jenkins','GitHub Actions','Python','PyTorch','Go','FastAPI','React'].map(s=>`<span>${s}</span>`).join('');
+$('#qvE').innerHTML=EXP.filter(e=>/Intern/.test(e.t)).map(e=>`<li>${esc(e.t)}, ${esc(e.o)} <span class="dim">(${esc(e.d)})</span></li>`).join('');
+const openQuick=()=>showOv('qv');window.UI.openQuick=openQuick;
+$('#qvBtn').onclick=openQuick;$('#qvCopy').onclick=copyMail;
+
+/* command palette */
+const CMD=[
+ ['Entrance','Go',()=>go('#hero')],['About','Go',()=>go('#about')],['Project bays','Go',()=>go('#work')],
+ ...P.map((p,i)=>[`Bay ${String(i+1).padStart(2,'0')} · ${p.name}`,'Project',()=>go(`[data-cam="bay${i}"]`)]),
+ ['More in the hall (10 builds)','Go',()=>go('[data-cam="more"]')],['Cable run · Experience','Go',()=>go('#exp')],['Telemetry · Live GitHub stats','Go',()=>go('#stats')],
+ ['Inventory · Skills','Go',()=>go('#skills')],['Contact · Send a message','Go',()=>{go('[data-cam="up2"]');setTimeout(()=>$('#cf [name=name]').focus({preventScroll:true}),2600)}],
+ ['Quick view · 30-second profile','Open',openQuick],['Download resume','Open',()=>openLink('resume.html')],['Copy email address','Action',copyMail],
+ ['Open GitHub','Link',()=>openLink('https://github.com/pughal-prog')],['Open LinkedIn','Link',()=>openLink(LI)],
+ ['Toggle sound','Action',()=>{setSound(!SFX.on);toast(SFX.on?'Sound on':'Sound off')}],['Open terminal','Open',()=>openTerm()],
+ ['Toggle performance mode','Action',()=>{try{const v=window.GL.perf();toast(v?'Performance mode on':'Full quality on')}catch(e){}}]];
+const palI=$('#palI'),palL=$('#palL');let pSel=0,pList=CMD;
+function palRender(){const q=palI.value.trim().toLowerCase();pList=CMD.filter(c=>!q||(c[0]+' '+c[1]).toLowerCase().includes(q));pSel=Math.min(pSel,Math.max(0,pList.length-1));
+ palL.innerHTML=pList.length?pList.map((c,i)=>`<li role="option" data-i="${i}" aria-selected="${i===pSel}">${esc(c[0])}<span>${c[1]}</span></li>`).join(''):'<li aria-disabled="true">No match<span>try "bay" or "resume"</span></li>';
+ const sel=palL.querySelector('[aria-selected=true]');sel&&sel.scrollIntoView({block:'nearest'})}
+function palRun(i){const c=pList[i];if(!c)return;hideOv();c[2]()}
+function openPal(){showOv('pal');palI.value='';pSel=0;palRender();setTimeout(()=>palI.focus(),30)}
+palI.addEventListener('input',()=>{pSel=0;palRender()});
+palI.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();pSel=Math.min(pList.length-1,pSel+1);palRender();SFX.blip(900,.05,.03)}else if(e.key==='ArrowUp'){e.preventDefault();pSel=Math.max(0,pSel-1);palRender();SFX.blip(900,.05,.03)}else if(e.key==='Enter'){e.preventDefault();palRun(pSel)}});
+palL.addEventListener('click',e=>{const li=e.target.closest('[data-i]');if(li)palRun(+li.dataset.i)});
+$('#kBtn').onclick=openPal;
+
+/* terminal */
+const out=$('#tout'),tin=$('#tin'),hist=[];let hi=0,tStarted=false;
+const pr=(h,c='')=>{const d=document.createElement('div');d.className='tl '+c;d.innerHTML=h;out.appendChild(d);out.scrollTop=out.scrollHeight};
+const TC={
+help:()=>pr(`<span class="tac">commands</span>\n<div class="gr">${[['whoami','who is this'],['projects','list project bays'],['open <n>','fly to bay n'],['experience','career log'],['skills','rack inventory'],['stats','live GitHub numbers'],['resume','open printable resume'],['quick','30-second profile'],['contact','ways to reach me'],['sound','toggle ambient sound'],['neofetch','system info'],['clear','clear screen'],['exit','close terminal']].map(r=>`<span>${esc(r[0])}</span><span class="dim">${r[1]}</span>`).join('')}</div>`),
+whoami:()=>pr('Pughalan A · Cloud & DevOps engineer stepping into AI/ML · final-year B.E. CSE · Namakkal, India'),
+projects:()=>pr(P.map((p,i)=>`<span class="tac">[${i+1}]</span> ${esc(p.name)} <span class="dim">· ${esc(p.cat)}</span>`).join('\n')+`\n<span class="dim">type 'open 1' to fly to a bay</span>`),
+open:a=>{const n=parseInt(a[0],10);if(n>=1&&n<=P.length){pr(`flying to bay ${n}: ${esc(P[n-1].name)}`,'ac');setTimeout(()=>{hideOv();go(`[data-cam="bay${n-1}"]`)},350)}else pr('usage: open <1-'+P.length+'>','er')},
+experience:()=>pr(EXP.map(e=>`<span class="tac">*</span> ${esc(e.t)} <span class="dim">· ${esc(e.o)} · ${esc(e.d)}</span>`).join('\n')),
+skills:()=>pr(RK.map(([id,n,ss])=>`<span class="tac">rack ${id}</span> ${esc(n).padEnd(16)} ${ss.map(esc).join(', ')}`).join('\n')),
+stats:async()=>{pr('querying api.github.com …','dim');const d=await ghData().catch(()=>null);if(!d)return pr('GitHub could not be reached from here.','er');
+ const o=d.r.filter(r=>!r.f);pr(`public repos  ${d.u.public_repos}\noriginal      ${o.length}\nstars         ${o.reduce((a,r)=>a+r.s,0)}\nfollowers     ${d.u.followers}\nlatest push   ${esc(o[0]?o[0].n:'-')} (${ago(o[0]&&o[0].p)})`)},
+resume:()=>{pr('opening resume.html …','ac');openLink('resume.html')},
+quick:()=>{hideOv();openQuick()},
+contact:()=>pr(`email     <a href="mailto:${MAIL}">${MAIL}</a>\nlinkedin  <a href="${LI}" target="_blank" rel="noopener">linkedin.com/in/pughalan-a</a>\ngithub    <a href="https://github.com/pughal-prog" target="_blank" rel="noopener">github.com/pughal-prog</a>\nphone     +91 99442 42290`),
+sound:()=>{setSound(!SFX.on);pr('sound '+(SFX.on?'on':'off'),'ac')},
+neofetch:()=>pr(`<span class="tac">  ▄▄▄▄▄▄▄  </span>  pughalan<span class="tac">@</span>datahall\n<span class="tac">  █ ▪ ▪ █  </span>  -----------------\n<span class="tac">  █ ▪ ▪ █  </span>  <span class="tac">Role</span>     Cloud &amp; DevOps engineer\n<span class="tac">  █ ▪ ▪ █  </span>  <span class="tac">Host</span>     Dhaanish Ahmed College of Engineering\n<span class="tac">  ▀▀▀▀▀▀▀  </span>  <span class="tac">Uptime</span>   B.E. CSE, batch 2027\n             <span class="tac">Shell</span>    bash, python, go, terraform\n             <span class="tac">CPU</span>      CGPA 8.50\n             <span class="tac">Memory</span>   3 internships, 2 hackathons\n             <span class="tac">Status</span>   open to Cloud &amp; DevOps roles`),
+sudo:a=>{if((a[0]||'')==='hire-me')pr(`[sudo] password for recruiter: ********\n<span class="tac">Access granted.</span> Next step: <a href="mailto:${MAIL}">${MAIL}</a>`);else pr("Try 'sudo hire-me'.",'dim')},
+rm:()=>pr('nice try. production is protected.','er'),
+exit:()=>hideOv(),clear:()=>{out.innerHTML=''},date:()=>pr(new Date().toString()),pwd:()=>pr('/home/pughalan/datahall'),
+ls:()=>pr('<span class="tac">about.txt  projects/  experience.log  resume.html  contact.sh</span>'),
+cat:a=>{const f=a[0]||'';if(f==='about.txt')TC.whoami();else if(f==='experience.log')TC.experience();else if(f==='contact.sh')TC.contact();else if(f==='resume.html')TC.resume();else pr(`cat: ${esc(f||'(missing)')}: No such file`,'er')},
+echo:a=>pr(esc(a.join(' '))),history:()=>pr(hist.map((h,i)=>`${String(i+1).padStart(3)}  ${esc(h)}`).join('\n')||'(empty)')};
+function trun(line){const raw=line.trim();pr(`<span class="u"><b>pughalan@datahall:~$</b> ${esc(raw)}</span>`);if(!raw)return;hist.push(raw);hi=hist.length;
+ const [c,...a]=raw.split(/\s+/),f=TC[c.toLowerCase()];if(f)f(a);else pr(`command not found: ${esc(c)}. Type 'help'.`,'er')}
+$('#tform').addEventListener('submit',e=>{e.preventDefault();trun(tin.value);tin.value=''});
+tin.addEventListener('keydown',e=>{if(e.key==='ArrowUp'){e.preventDefault();if(hi>0)tin.value=hist[--hi]}else if(e.key==='ArrowDown'){e.preventDefault();hi=Math.min(hist.length,hi+1);tin.value=hist[hi]||''}
+ else if(e.key==='Tab'){e.preventDefault();const m=Object.keys(TC).filter(k=>k.startsWith(tin.value));if(m.length===1)tin.value=m[0]+' ';else if(m.length>1)pr(m.join('  '),'dim')}});
+function openTerm(){showOv('trm');if(!tStarted){tStarted=true;pr('<span class="tac">datahall-os 1.0</span> · secure shell to the server room');pr("type 'help' to get started.",'dim')}setTimeout(()=>tin.focus(),30)}
+
+/* keyboard */
+addEventListener('keydown',e=>{const typing=/INPUT|TEXTAREA/.test(document.activeElement&&document.activeElement.tagName);
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openOv&&openOv.id==='pal'?hideOv():openPal();return}
+ if(e.key==='Escape'&&openOv){hideOv();return}
+ if(typing||openOv)return;
+ if(e.key==='/'){e.preventDefault();openPal()}else if(e.key==='`'){e.preventDefault();openTerm()}else if(e.key.toLowerCase()==='m'){setSound(!SFX.on);toast(SFX.on?'Sound on':'Sound off')}else if(e.key.toLowerCase()==='q'){openQuick()}});
+
+/* ============ GitHub telemetry ============ */
+const ago=iso=>{if(!iso)return'-';const s=(Date.now()-new Date(iso))/1000,u=[[31536e3,'year'],[2592e3,'month'],[86400,'day'],[3600,'hour'],[60,'minute']];for(const [k,n] of u){const v=Math.floor(s/k);if(v>=1)return v+' '+n+(v>1?'s':'')+' ago'}return'just now'};
+let ghP=null;
+function ghData(){if(ghP)return ghP;ghP=(async()=>{try{const c=JSON.parse(localStorage.getItem('ghT1')||'null');if(c&&Date.now()-c.t<36e5)return c.d}catch(e){}
+ const j=u=>fetch(u,{headers:{Accept:'application/vnd.github+json'}}).then(x=>{if(!x.ok)throw new Error(x.status);return x.json()});
+ const [u,r]=await Promise.all([j('https://api.github.com/users/pughal-prog'),j('https://api.github.com/users/pughal-prog/repos?per_page=100&sort=pushed')]);
+ const d={u:{public_repos:u.public_repos,followers:u.followers,created:u.created_at},r:r.map(x=>({n:x.name,l:x.language,s:x.stargazers_count,p:x.pushed_at,f:x.fork,u:x.html_url}))};
+ try{localStorage.setItem('ghT1',JSON.stringify({t:Date.now(),d}))}catch(e){}return d})();ghP.catch(()=>{ghP=null});return ghP}
+function ghRender(d){const o=d.r.filter(r=>!r.f),stars=o.reduce((a,r)=>a+r.s,0),L={};o.forEach(r=>{if(r.l)L[r.l]=(L[r.l]||0)+1});
+ const langs=Object.entries(L).sort((a,b)=>b[1]-a[1]).slice(0,7),mx=langs.length?langs[0][1]:1,yrs=d.u.created?Math.max(1,new Date().getFullYear()-new Date(d.u.created).getFullYear()):null;
+ $('#tKpi').innerHTML=[[d.u.public_repos,'Public repos'],[o.length,'Original builds'],[langs.length?langs[0][0]:'-','Top language'],[stars,'Stars earned'],[yrs?yrs+'+ yrs':'-','On GitHub']].map(([v,l])=>`<div><b>${esc(v)}</b><span>${l}</span></div>`).join('');
+ $('#tLang').innerHTML=langs.map(([n,c])=>`<div class="lr"><span>${esc(n)}</span><i data-w="${(c/mx*100).toFixed(1)}"></i><em>${c}</em></div>`).join('')||'<p class="dim">No language data</p>';
+ $('#tPush').innerHTML=o.slice(0,6).map(r=>`<li><a href="${esc(r.u)}" target="_blank" rel="noopener"><b>${esc(r.n)}</b><span>${esc(r.l||'')} · ${ago(r.p)}</span></a></li>`).join('');
+ $('#tNote').textContent='Source: api.github.com · updated '+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+ requestAnimationFrame(()=>$$('#tLang i').forEach(i=>i.style.width=i.dataset.w+'%'))}
+function ghFail(){$('#tKpi').innerHTML=[[P.length+10,'Builds on this site'],['8','Project bays'],['Go · Python','Main languages'],['2','National hackathons']].map(([v,l])=>`<div><b>${esc(v)}</b><span>${l}</span></div>`).join('');
+ $('#tLang').innerHTML='<p class="dim" style="margin:0">Live numbers appear on the deployed site.</p>';$('#tPush').innerHTML=`<li><a href="https://github.com/pughal-prog" target="_blank" rel="noopener"><b>Open github.com/pughal-prog</b><span>↗</span></a></li>`;
+ $('#tNote').textContent='GitHub could not be reached from this preview.'}
+const tObs=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){tObs.disconnect();ghData().then(ghRender,ghFail)}},{rootMargin:'600px'});tObs.observe($('#stats'));
+
+/* ============ contact form (FormSubmit) ============ */
+$('#cf').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,st=$('#cfS'),b=$('#cfB'),fd=Object.fromEntries(new FormData(f));
+ st.className='m';if(fd._honey)return;
+ if(!fd.name.trim()||!/^\S+@\S+\.\S+$/.test(fd.email)||fd.message.trim().length<5){st.className='m er';st.textContent='Please add your name, a valid email and a message.';return}
+ b.disabled=true;st.textContent='Sending…';
+ try{const r=await fetch('https://formsubmit.co/ajax/'+MAIL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({name:fd.name,email:fd.email,message:fd.message,_subject:'Portfolio message from '+fd.name,_template:'table',_captcha:'false'})});
+  const j=await r.json().catch(()=>({}));if(!r.ok||String(j.success)==='false')throw new Error(j.message||r.status);
+  st.className='m ok';st.textContent='Sent. I will reply to '+fd.email+' soon.';f.reset();SFX.blip(980,.25)}
+ catch(err){st.className='m er';st.innerHTML=`Could not send from here. Email me directly: <a href="mailto:${MAIL}" style="text-decoration:underline">${MAIL}</a>`}
+ finally{b.disabled=false}});
 window.BAYS={BAYZ,SIDE,P};
 }
 </script>
@@ -592,19 +810,68 @@ const fin=new ShaderPass({uniforms:{tDiffuse:{value:null},uT:{value:0},uV:{value
  vec3 col=vec3(texture2D(tDiffuse,vUv+o).r,texture2D(tDiffuse,vUv).g,texture2D(tDiffuse,vUv-o).b);float n=fract(sin(dot(vUv*vec2(12.9898,78.233)+uT,vec2(1.)))*43758.5453);
  col+=(n-.5)*.04;col*=1.-d*d*.85;col*=.97+.03*sin(vUv.y*900.);gl_FragColor=vec4(col,1.);}`});comp.addPass(fin);
 
+
+/* ---------- 3D access badge with photo ---------- */
+const BW=512,BH=768;
+function rr(x,a,b,w,h,r){x.beginPath();if(x.roundRect)x.roundRect(a,b,w,h,r);else x.rect(a,b,w,h)}
+const bcv=document.createElement('canvas');bcv.width=BW;bcv.height=BH;const bx=bcv.getContext('2d');
+const btex=new THREE.CanvasTexture(bcv);btex.colorSpace=THREE.SRGBColorSpace;btex.anisotropy=4;
+let bImg=null;
+function drawBadge(){const x=bx;x.clearRect(0,0,BW,BH);
+ const g=x.createLinearGradient(0,0,0,BH);g.addColorStop(0,'#1c1f24');g.addColorStop(1,'#0b0c0e');x.fillStyle=g;rr(x,0,0,BW,BH,34);x.fill();
+ x.strokeStyle='rgba(255,255,255,.2)';x.lineWidth=3;rr(x,1.5,1.5,BW-3,BH-3,33);x.stroke();
+ x.fillStyle='#000';rr(x,BW/2-46,22,92,18,9);x.fill();
+ x.fillStyle='#ff5b3a';x.fillRect(0,62,BW,66);x.fillStyle='#160704';x.font='600 25px "IBM Plex Mono", monospace';x.textBaseline='middle';x.textAlign='left';x.fillText('DATA HALL 01',30,95);x.textAlign='right';x.fillText('ACCESS',BW-30,95);x.textAlign='left';
+ const px=56,py=156,pw=BW-112,ph=336;x.save();rr(x,px,py,pw,ph,16);x.clip();
+ if(bImg){const sc=Math.max(pw/bImg.width,ph/bImg.height),iw=bImg.width*sc,ih=bImg.height*sc;x.drawImage(bImg,px+(pw-iw)/2,py+(ph-ih)*.25,iw,ih)}
+ else{const gg=x.createLinearGradient(0,py,0,py+ph);gg.addColorStop(0,'#2b313b');gg.addColorStop(1,'#13161b');x.fillStyle=gg;x.fillRect(px,py,pw,ph);
+  x.fillStyle='rgba(191,233,255,.16)';x.beginPath();x.arc(BW/2,py+128,62,0,Math.PI*2);x.fill();x.beginPath();x.ellipse(BW/2,py+ph+20,128,130,0,Math.PI,0);x.fill();
+  x.fillStyle='#bfe9ff';x.font='800 64px Archivo, "Arial Black", sans-serif';x.textAlign='center';x.fillText('PA',BW/2,py+130);x.textAlign='left'}
+ x.restore();x.strokeStyle='rgba(191,233,255,.55)';x.lineWidth=2;rr(x,px,py,pw,ph,16);x.stroke();
+ x.fillStyle='#f1f0ea';let fs=52;x.font=`800 ${fs}px Archivo, "Arial Black", sans-serif`;while(x.measureText('PUGHALAN A').width>BW-112&&fs>30){fs-=2;x.font=`800 ${fs}px Archivo, "Arial Black", sans-serif`}x.fillText('PUGHALAN A',56,540);
+ x.fillStyle='#ff5b3a';x.font='600 27px Archivo, Arial, sans-serif';x.fillText('Cloud & DevOps Engineer',56,586);
+ x.fillStyle='#8d9095';x.font='500 19px "IBM Plex Mono", monospace';x.fillText('ID CSE-2027 · CLEARANCE: ALL ZONES',56,624);
+ x.fillStyle='#bfe9ff';x.globalAlpha=.85;rr(x,56,656,72,54,8);x.fill();x.globalAlpha=1;x.strokeStyle='#0b0c0e';x.lineWidth=2;x.beginPath();x.moveTo(92,656);x.lineTo(92,710);x.moveTo(56,683);x.lineTo(128,683);x.stroke();
+ let b=152;for(let i=0;b<BW-56;i++){const w=1+((i*37)%4);if((i*13)%5)x.fillStyle='#f1f0ea',x.fillRect(b,658,w*2,52);b+=w*2+3}
+ btex.needsUpdate=true}
+drawBadge();document.fonts&&document.fonts.ready.then(drawBadge);
+{const im=new Image();im.onload=()=>{bImg=im;drawBadge()};im.src='photo.jpg'}
+const kcv=document.createElement('canvas');kcv.width=BW;kcv.height=BH;{const x=kcv.getContext('2d');const g=x.createLinearGradient(0,0,0,BH);g.addColorStop(0,'#1c1f24');g.addColorStop(1,'#0b0c0e');x.fillStyle=g;rr(x,0,0,BW,BH,34);x.fill();
+ x.fillStyle='#000';rr(x,BW/2-46,22,92,18,9);x.fill();x.fillStyle='#ff5b3a';x.fillRect(0,62,BW,66);
+ let sd=7;const r=()=>(sd=(sd*9301+49297)%233280)/233280;x.fillStyle='#f1f0ea';const q=12,ox=136,oy=190;for(let i=0;i<20;i++)for(let j=0;j<20;j++){const fin=(i<7&&j<7)||(i<7&&j>12)||(i>12&&j<7);if(fin?((i%6===0||j%6===0||i%6===6)||(i%6>1&&i%6<5&&j%6>1&&j%6<5)):r()<.5)x.fillRect(ox+(j)*q,oy+(i)*q,q,q)}
+ x.fillStyle='#f1f0ea';x.font='700 26px Archivo, Arial, sans-serif';x.textAlign='center';x.fillText('pughalan-portfolio.vercel.app',BW/2,500);x.fillStyle='#8d9095';x.font='500 20px "IBM Plex Mono", monospace';x.fillText('IF FOUND, HIRE THE OWNER',BW/2,548);x.fillText('TAP FOR QUICK PROFILE',BW/2,584)}
+const ktex=new THREE.CanvasTexture(kcv);ktex.colorSpace=THREE.SRGBColorSpace;
+const badge=new THREE.Group(),bCard=new THREE.Group();badge.add(bCard);scene.add(badge);badge.scale.setScalar(1.22);
+const bFront=new THREE.Mesh(new THREE.PlaneGeometry(.8,1.2),new THREE.MeshBasicMaterial({map:btex,transparent:true}));bFront.position.y=-.74;bCard.add(bFront);
+const bBack=new THREE.Mesh(new THREE.PlaneGeometry(.8,1.2),new THREE.MeshBasicMaterial({map:ktex,transparent:true}));bBack.rotation.y=Math.PI;bBack.position.set(0,-.74,-.004);bCard.add(bBack);
+const clip=new THREE.Mesh(new THREE.BoxGeometry(.16,.1,.03),new THREE.MeshBasicMaterial({color:0x9aa0a8}));clip.position.y=-.1;bCard.add(clip);
+const strapM=new THREE.MeshBasicMaterial({color:new THREE.Color(.42,.1,.06),side:THREE.DoubleSide});
+for(const sx of [-1,1]){const st=new THREE.Mesh(new THREE.PlaneGeometry(.035,4),strapM);st.position.set(sx*.09,1.92,0);st.rotation.z=sx*.035;badge.add(st)}
+const bHit=[bFront,bBack];let bTh=.2,bTv=0,bPh=0,bPv=0,bHover=false,bDown=null;
+function badgePlace(){const a=innerWidth/innerHeight,m=innerWidth<900,tf=Math.tan(cam.fov*Math.PI/360),hz=PO.hero.p[2],d=m?5.2:4.3,half=d*tf*a;
+ badge.scale.setScalar(m?.82:1.22);badge.position.set(m?Math.min(.8,half-.4):Math.max(.6,Math.min(2.5,half-.65)),m?2.22:3.15,hz-d)}
+const bRay=new THREE.Raycaster(),bNdc=new THREE.Vector2();
+cv.style.touchAction='pan-y';
+addEventListener('pointermove',e=>{bNdc.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);if(!badge.visible)return;bRay.setFromCamera(bNdc,cam);const h=bRay.intersectObjects(bHit).length>0;
+ if(h&&e.movementX)bTv+=e.movementX*.012;if(h!==bHover){bHover=h;UI.badgeHover&&UI.badgeHover(h)}});
+addEventListener('pointerdown',e=>{if(!badge.visible)return;bNdc.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);bRay.setFromCamera(bNdc,cam);bHover=bRay.intersectObjects(bHit).length>0;if(bHover)bDown={x:e.clientX,y:e.clientY}});
+addEventListener('pointerup',e=>{if(bDown&&Math.hypot(e.clientX-bDown.x,e.clientY-bDown.y)<8&&bHover){bTv+=.9;window.SFX&&SFX.blip(700,.15);UI.openQuick&&UI.openQuick()}bDown=null});
+
 /* ---------- camera poses ---------- */
 function poses(){const a=innerWidth/innerHeight,m=innerWidth<900,tf=Math.tan(cam.fov*Math.PI/360),hd=Math.max(7.5,4.8/(tf*a));
  const o={hero:{p:[0,1.95,5+hd],l:[0,3.0,4]},about1:{p:[m?0:.55,1.7,8],l:[m?0:-.5,1.9,-8]},about2:{p:[m?0:-.5,1.6,2],l:[m?0:.4,1.7,-12]},
   bays:{p:[0,1.75,-1],l:[0,1.85,-22]},exp1:{p:[0,2.0,-50],l:[0,3.7,-62]},exp2:{p:[0,1.9,-57],l:[0,3.3,-71]},skills:{p:[0,1.75,-67],l:[0,2.4,-84]},
-  more:{p:[0,2.25,-48.5],l:[0,1.5,-63]},up1:{p:[0,13,-66.6],l:[0,40,-69.5]},up2:{p:[0,37,-60],l:[0,31.5,-170]}};
+  more:{p:[0,2.25,-48.5],l:[0,1.5,-63]},telemetry:{p:[0,2.35,-61],l:[0,2.75,-84]},up1:{p:[0,13,-66.6],l:[0,40,-69.5]},up2:{p:[0,37,-60],l:[0,31.5,-170]}};
  BAYZ.forEach((z,i)=>{const s=SIDE[i];o['bay'+i]=m?{p:[-s*.35,1.95,z+3.3],l:[s*1.25,1.7,z-.2]}:{p:[-s*.6,1.65,z+2.1],l:[s*1.5,1.62,z-.25]}});return o}
-let PO=poses();
+let PO=poses();badgePlace();
 const cur={p:new THREE.Vector3(0,1.95,22),l:new THREE.Vector3(0,3,4)},tp=new THREE.Vector3(),tl=new THREE.Vector3();
 let st={a:'hero',b:'hero',t:0},px=0,py=0,mx=0,my=0,power=0,powOn=false,vel=0,lastZ=0;
 addEventListener('pointermove',e=>{px=e.clientX/innerWidth*2-1;py=e.clientY/innerHeight*2-1});
-addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();ren.setSize(innerWidth,innerHeight);comp.setSize(innerWidth,innerHeight);PO=poses()});
+addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();ren.setSize(innerWidth,innerHeight);comp.setSize(innerWidth,innerHeight);PO=poses();badgePlace()});
 const labels=['Entrance','About','About','Project bays'];
-window.GL={cam(s){st=s},power(){powOn=true}};
+let perfOn=false,ftA=0,ftN=0;
+function setPerf(v){perfOn=v;const r=v?1:DPR;ren.setPixelRatio(r);comp.setPixelRatio(r);comp.setSize(innerWidth,innerHeight);bloom.strength=v?.6:.9;return v}
+window.GL={cam(s){st=s},power(){powOn=true},perf(v){return setPerf(v===undefined?!perfOn:v)}};
 window.GLpos={z:0,y:1.9,label:'Entrance'};
 let last=performance.now(),first=true;
 function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last)/1000);last=now;T.value=now/1000;fin.uniforms.uT.value=(now/1000)%10;
@@ -620,11 +887,16 @@ function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last
  sky.material.uniforms.uA.value=out;stars.material.opacity=out*.8;sky.position.copy(cam.position);stars.position.copy(cam.position);
  const co=Math.min(1,Math.max(0,(y-6)/8));clouds.children.forEach(c=>c.material.opacity=c.userData.o*co);
  shaft.material.uniforms.uA.value=1-out*.75;bloom.threshold=.55+out*.25;bloom.strength=.9-out*.4;
+// badge physics
+ if(badge.visible=cam.position.z>badge.position.z+.9){bTv+=(-9*bTh-1.6*bTv)*dt;bTh+=bTv*dt;const tw=Math.sin(now/2600)*.55+mx*.5;bPv+=(-3.2*(bPh-tw)-1.2*bPv)*dt;bPh+=bPv*dt;
+  bCard.rotation.set(0,bPh,0);badge.rotation.set(0,0,bTh*.6+Math.sin(now/1900)*.03)}
+ // auto performance mode
+ if(power>=1&&!perfOn&&ftN<240){ftA+=dt;ftN++;if(ftN===240&&ftA/240>1/34){setPerf(true);UI.toast&&UI.toast('Performance mode on for smoother scrolling')}}
  let lab='Entrance',best=99;
- for(const b of bays){const d=Math.abs(cam.position.z-2-b.z),a=Math.max(0,1-Math.max(0,d-.6)/3.4)*(y<4?1:0);b.a+=(a-b.a)*.06;
+ for(const b of bays){const d=Math.abs(cam.position.z-2-b.z),a=Math.max(0,1-Math.max(0,d-.6)/3.4)*(y<4?1:0);const pa=b.a;b.a+=(a-b.a)*.06;if(pa<.5&&b.a>=.5&&window.SFX){SFX.whoosh();SFX.blip(420,.3,.05)}
   const sl=b.a*.75;b.body.position.x=-b.s*sl;b.face.position.x=-b.s*(.56+sl);b.hm.uniforms.uA.value=b.a;b.cone.material.uniforms.uA.value=b.a;
   b.holo.rotation.y+=dt*.5;b.holo.position.y=2.05+Math.sin(now/700)*.04;if(d<best){best=d;if(d<4)lab='Bay '+String(bays.indexOf(b)+1).padStart(2,'0')}}
- const z=cam.position.z;if(lab==='Entrance'){lab=y>4.5?'Uplink':z>4?'Entrance':z>-4?'About':z>-49?'Aisle':z>-62?'Cable run':'Inventory'}
+ const z=cam.position.z;if(lab==='Entrance'){lab=y>4.5?'Uplink':z>4?'Entrance':z>-4?'About':z>-49?'Aisle':z>-58.5?'Cable run':z>-64?'Telemetry':'Inventory'}
  window.GLpos={z,y,label:lab};
  comp.render();if(first){first=false;UI.glReady()}}
 requestAnimationFrame(frame);
