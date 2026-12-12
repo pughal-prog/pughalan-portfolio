@@ -143,7 +143,7 @@ body.nogl{background:radial-gradient(ellipse 90% 70% at 50% 0%,#1b2638,#050607 7
 @media(max-width:900px){.hb{left:22px;right:22px;bottom:64px;flex-direction:column;align-items:flex-start}.down{display:none}.now{left:22px;top:72px}}
 </style>
 <section id="hero" data-cam="hero" data-ch="hero">
-  <div class="now m ho">Currently · Cloud Developer Intern at Zophrix<br><span style="color:var(--acc)">Tap the access badge for a 30-second profile</span></div>
+  <div class="now m ho">Currently · Cloud Developer Intern at Zophrix<br>AWS Certified Solutions Architect · Associate<br><span style="color:var(--acc)">Tap the access badge for a 30-second profile</span></div>
   <div class="hb">
     <div>
       <h1 class="sr">Pughalan A</h1>
@@ -159,7 +159,7 @@ body.nogl{background:radial-gradient(ellipse 90% 70% at 50% 0%,#1b2638,#050607 7
 .pil div{display:grid;grid-template-columns:110px 1fr;gap:14px;padding:12px 0;border-top:1px solid var(--line)}
 .pil b{font-stretch:125%;font-weight:700;font-size:14px;text-transform:uppercase}
 .pil span{color:#c6c7c9;font-size:15px}
-.st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;border-top:1px solid var(--line);padding-top:18px}
+.st{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;border-top:1px solid var(--line);padding-top:18px}
 .st b{display:block;font-size:clamp(28px,2.6vw,40px);line-height:1;margin-bottom:6px}
 .st span{font-size:12px}
 </style>
@@ -184,6 +184,7 @@ body.nogl{background:radial-gradient(ellipse 90% 70% at 50% 0%,#1b2638,#050607 7
         <div><b class="x" data-count="8.50" data-dec2="2">8.50</b><span class="m dim">CGPA</span></div>
         <div><b class="x" data-count="3">3</b><span class="m dim">Internships</span></div>
         <div><b class="x">SIH'25</b><span class="m dim">Grand finalist</span></div>
+        <div><b class="x">AWS</b><span class="m dim">Certified SA Associate</span></div>
       </div>
     </div>
   </div>
@@ -350,7 +351,7 @@ a.ac:hover{border-color:var(--acc);background:rgba(255,91,58,.06)}.ac b{font-str
   <div class="qvh"><div class="qvp"><b>PA</b><img src="photo.jpg" alt="Pughalan A" onerror="this.remove()"></div>
    <div><div class="lb m" style="margin-bottom:6px"><span>Quick view · 30-second profile</span></div><h2 class="x" id="qvT">Pughalan A</h2><p>Cloud &amp; DevOps engineer stepping into AI/ML · Namakkal, India</p><p class="m" style="color:var(--acc)">● Open to Cloud, DevOps and ML platform roles · Graduating 2027</p></div></div>
   <div class="qvg">
-   <div><h3 class="m">Highlights</h3><ul><li>Smart India Hackathon 2025 Grand Finale finalist</li><li>Three internships, now Cloud Developer Intern at Zophrix</li><li>Builds and ships: Docker, Kubernetes, Terraform, Jenkins, GitHub Actions on AWS</li><li>B.E. Computer Science, CGPA 8.50</li></ul></div>
+   <div><h3 class="m">Highlights</h3><ul><li>AWS Certified Solutions Architect, Associate</li><li>Smart India Hackathon 2025 Grand Finale finalist</li><li>Three internships, now Cloud Developer Intern at Zophrix</li><li>Builds and ships: Docker, Kubernetes, Terraform, Jenkins, GitHub Actions on AWS</li><li>B.E. Computer Science, CGPA 8.50</li></ul></div>
    <div><h3 class="m">Top projects</h3><ul id="qvP"></ul></div>
    <div><h3 class="m">Core stack</h3><div class="chips" id="qvS"></div></div>
    <div><h3 class="m">Experience</h3><ul id="qvE"></ul></div>
@@ -411,7 +412,7 @@ const EXP=[
 {d:'Jan to Feb 2025',k:'Intern',t:'Junior Web Developer Intern',o:'Ziga InfoTech, Chennai',b:['Built responsive pages in HTML, CSS and JavaScript, improving UI consistency and load speed','Integrated APIs to connect frontend modules with backend services']},
 {d:'2024',k:'Hackathon',t:'Smart India Hackathon 2024',o:'Smart Yoga Mat',b:['Designed an eco-friendly yoga mat prototype using jute and cotton']},
 {d:'2023 to 2027',k:'Degree',t:'B.E. Computer Science and Engineering',o:'Dhaanish Ahmed College of Engineering · CGPA 8.50',b:['Data Structures, Web Development, Databases, Cloud Computing']}];
-const RK=[['A','Cloud',['AWS EC2 · S3 · IAM · VPC','AWS EKS','AWS Lex & Lambda','CloudWatch','Google Cloud','Cloudflare Workers','Vercel']],
+const RK=[['A','Cloud',['AWS Certified SA, Associate','AWS EC2 · S3 · IAM · VPC','AWS EKS','AWS Lex & Lambda','CloudWatch','Google Cloud','Cloudflare Workers','Vercel']],
 ['B','DevOps',['Docker','Kubernetes','Helm','Terraform','Jenkins','GitHub Actions','Argo CD']],
 ['C','Observe & secure',['Prometheus','Loki','Trivy','SonarQube','Checkov','Linux']],
 ['D','AI / ML',['Python','PyTorch','TensorFlow','Scikit-learn','XGBoost','RAG · pgvector','Grad-CAM']],
@@ -586,7 +587,7 @@ const out=$('#tout'),tin=$('#tin'),hist=[];let hi=0,tStarted=false;
 const pr=(h,c='')=>{const d=document.createElement('div');d.className='tl '+c;d.innerHTML=h;out.appendChild(d);out.scrollTop=out.scrollHeight};
 const TC={
 help:()=>pr(`<span class="tac">commands</span>\n<div class="gr">${[['whoami','who is this'],['projects','list project bays'],['open <n>','fly to bay n'],['experience','career log'],['skills','rack inventory'],['stats','live GitHub numbers'],['resume','open printable resume'],['quick','30-second profile'],['contact','ways to reach me'],['sound','toggle ambient sound'],['neofetch','system info'],['clear','clear screen'],['exit','close terminal']].map(r=>`<span>${esc(r[0])}</span><span class="dim">${r[1]}</span>`).join('')}</div>`),
-whoami:()=>pr('Pughalan A · Cloud & DevOps engineer stepping into AI/ML · final-year B.E. CSE · Namakkal, India'),
+whoami:()=>pr('Pughalan A · Cloud & DevOps engineer stepping into AI/ML · AWS Certified Solutions Architect, Associate · final-year B.E. CSE · Namakkal, India'),
 projects:()=>pr(P.map((p,i)=>`<span class="tac">[${i+1}]</span> ${esc(p.name)} <span class="dim">· ${esc(p.cat)}</span>`).join('\n')+`\n<span class="dim">type 'open 1' to fly to a bay</span>`),
 open:a=>{const n=parseInt(a[0],10);if(n>=1&&n<=P.length){pr(`flying to bay ${n}: ${esc(P[n-1].name)}`,'ac');setTimeout(()=>{hideOv();go(`[data-cam="bay${n-1}"]`)},350)}else pr('usage: open <1-'+P.length+'>','er')},
 experience:()=>pr(EXP.map(e=>`<span class="tac">*</span> ${esc(e.t)} <span class="dim">· ${esc(e.o)} · ${esc(e.d)}</span>`).join('\n')),
@@ -830,7 +831,7 @@ function drawBadge(){const x=bx;x.clearRect(0,0,BW,BH);
  x.restore();x.strokeStyle='rgba(191,233,255,.55)';x.lineWidth=2;rr(x,px,py,pw,ph,16);x.stroke();
  x.fillStyle='#f1f0ea';let fs=52;x.font=`800 ${fs}px Archivo, "Arial Black", sans-serif`;while(x.measureText('PUGHALAN A').width>BW-112&&fs>30){fs-=2;x.font=`800 ${fs}px Archivo, "Arial Black", sans-serif`}x.fillText('PUGHALAN A',56,540);
  x.fillStyle='#ff5b3a';x.font='600 27px Archivo, Arial, sans-serif';x.fillText('Cloud & DevOps Engineer',56,586);
- x.fillStyle='#8d9095';x.font='500 19px "IBM Plex Mono", monospace';x.fillText('ID CSE-2027 · CLEARANCE: ALL ZONES',56,624);
+ x.fillStyle='#8d9095';x.font='500 19px "IBM Plex Mono", monospace';x.fillText('AWS CERTIFIED SOLUTIONS ARCHITECT',56,624);
  x.fillStyle='#bfe9ff';x.globalAlpha=.85;rr(x,56,656,72,54,8);x.fill();x.globalAlpha=1;x.strokeStyle='#0b0c0e';x.lineWidth=2;x.beginPath();x.moveTo(92,656);x.lineTo(92,710);x.moveTo(56,683);x.lineTo(128,683);x.stroke();
  let b=152;for(let i=0;b<BW-56;i++){const w=1+((i*37)%4);if((i*13)%5)x.fillStyle='#f1f0ea',x.fillRect(b,658,w*2,52);b+=w*2+3}
  btex.needsUpdate=true}
